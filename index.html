@@ -153,13 +153,38 @@
     #loadingBarFill {
       transition: width 0.25s ease-out;
     }
+
+    /* ロゴ画像そのまま表示用（背景透過・反転をCSSのみで処理し、形は一切変更しない） */
+    .logo-on-light-from-white-bg {
+      filter: grayscale(1) contrast(1.45);
+      mix-blend-mode: multiply;
+    }
+    .logo-on-dark-from-white-bg {
+      filter: grayscale(1) contrast(1.6) invert(1);
+    }
+    .logo-on-light-from-black-bg {
+      filter: grayscale(1) contrast(1.6) invert(1);
+      mix-blend-mode: multiply;
+    }
+    .logo-on-dark-from-black-bg {
+      filter: grayscale(1) contrast(1.45);
+    }
+    .logo-transparent-to-white {
+      filter: brightness(0) invert(1) drop-shadow(0 4px 16px rgba(0, 0, 0, 0.85));
+    }
+    .logo-transparent-to-black {
+      filter: brightness(0);
+    }
+    .logo-hero-drop {
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.85));
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-gray-900 selection:text-white">
 
   <!-- ==================== LOADING SCREEN (SIMPLE MINIMAL) ==================== -->
   <div id="loadingScreen" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center gap-4 px-6" aria-label="読み込み中" role="status">
-    <img src="https://cdn.discordapp.com/icons/1576275872414175353/de97be199a4451532f5eb3e1833b6701.webp?size=1024" alt="reLove Logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-gray-200 shadow-sm" onerror="this.onerror=null;this.src='https://placehold.co/96x96/111827/ffffff?text=rL';" />
+    <img src="logo.svg" alt="reLove Logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-gray-200 shadow-sm" onerror="this.onerror=null;this.src='https://placehold.co/96x96/111827/ffffff?text=rL';" />
     <div class="text-center leading-tight">
       <p class="font-banner font-extrabold text-2xl sm:text-3xl tracking-wider text-gray-900">reLove</p>
       <p class="text-[11px] tracking-[0.2em] text-gray-500 mt-1">reくん大好き戦隊</p>
@@ -179,7 +204,7 @@
 
           <!-- Simple Team Brand -->
           <button onclick="navigateTo('top')" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
-            <img src="https://cdn.discordapp.com/icons/1576275872414175353/de97be199a4451532f5eb3e1833b6701.webp?size=1024" alt="reLove Logo" class="w-8 h-8 rounded-md object-cover border border-gray-200" />
+            <img src="logo.svg" alt="reLove Logo" class="w-8 h-8 rounded-md object-cover border border-gray-200" />
             <div class="leading-tight">
               <span class="block font-banner font-bold text-xl tracking-wide text-gray-900 leading-none">reLove</span>
               <span class="block text-[10px] text-gray-500 mt-0.5">reくん大好き戦隊</span>
@@ -242,7 +267,7 @@
           <!-- Center Bottom Provisional Logo Lockup (Matches Reference Layout) -->
           <div class="pointer-events-none absolute inset-x-0 bottom-3 sm:bottom-6 z-20 flex flex-col items-center justify-center banner-logo-shadow px-4">
             <div class="flex items-center justify-center">
-              <img src="https://cdn.discordapp.com/icons/1576275872414175353/de97be199a4451532f5eb3e1833b6701.webp?size=1024" alt="reLove Logo" class="w-16 h-16 sm:w-24 sm:h-24 rounded-lg object-cover drop-shadow-md mb-2" />
+              <img src="logo.svg" alt="reLove Logo" class="w-16 h-16 sm:w-24 sm:h-24 rounded-lg object-cover drop-shadow-md mb-2" />
             </div>
             <h1 class="font-banner font-extrabold text-2xl sm:text-4xl tracking-wider text-white leading-none mt-1 banner-text-shadow">reLove</h1>
             <p class="text-[11px] sm:text-xs text-gray-200 tracking-widest mt-1 banner-text-shadow">reくん大好き戦隊</p>
@@ -480,6 +505,105 @@
     };
 
     /* =========================================================================
+     * 1.5. TEAM LOGO CONFIG (元の画像データ・SVGをそのまま表示)
+     * - index.html と同じフォルダに white-black-type.jpg（または logo.svg）を置くか、
+     *   アップロード済みURLを src に入れてください。
+     * - type: 'black-on-white' | 'white-on-black' | 'transparent-black' | 'transparent-white' | 'color'
+     * - rawSvg: .svgファイルの中身（<svg>...</svg>）をそのまま貼る場合はここに入力（最優先）
+     * ========================================================================= */
+    const LOGO_CONFIG = {
+      src: './white-black-type.jpg',
+      type: 'black-on-white',
+      rawSvg: '',
+      fallbackUrl: 'https://cdn.discordapp.com/icons/1576275872414175353/de97be199a4451532f5eb3e1833b6701.webp?size=1024'
+    };
+
+    // ロゴ種別ごとのCSSクラスを判定（元の画像の形は一切変更しない）
+    function getLogoClasses(slot, type) {
+      const isHero = slot === 'hero';
+      const base = 'w-full h-full object-contain select-none';
+      if (type === 'black-on-white') {
+        return {
+          img: `${base} ${isHero ? 'logo-on-dark-from-white-bg' : 'logo-on-light-from-white-bg'}`,
+          heroScreenBlend: true
+        };
+      }
+      if (type === 'white-on-black') {
+        return {
+          img: `${base} ${isHero ? 'logo-on-dark-from-black-bg' : 'logo-on-light-from-black-bg'}`,
+          heroScreenBlend: true
+        };
+      }
+      if (type === 'transparent-black') {
+        return {
+          img: `${base} ${isHero ? 'logo-transparent-to-white' : ''}`,
+          heroScreenBlend: false
+        };
+      }
+      if (type === 'transparent-white') {
+        return {
+          img: `${base} ${isHero ? 'logo-hero-drop' : 'logo-transparent-to-black'}`,
+          heroScreenBlend: false
+        };
+      }
+      // color（フルカラー画像・フォールバック）
+      if (slot === 'loading') return { img: 'w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-gray-200 shadow-sm', heroScreenBlend: false };
+      if (slot === 'header') return { img: 'w-8 h-8 rounded-md object-cover border border-gray-200', heroScreenBlend: false };
+      return { img: 'w-16 h-16 sm:w-24 sm:h-24 rounded-lg object-cover drop-shadow-md', heroScreenBlend: false };
+    }
+
+    // ローカルファイルが未配置の場合にプレビューが壊れないようフォールバックする
+    function handleTeamLogoError(img) {
+      if (!img) return;
+      const slot = img.dataset.logoSlot || 'header';
+      const heroOverlay = document.getElementById('heroLogoOverlay');
+      if (slot === 'hero' && heroOverlay) {
+        heroOverlay.classList.remove('mix-blend-screen');
+      }
+
+      if (!img.dataset.logoFallbackApplied && LOGO_CONFIG.fallbackUrl) {
+        img.dataset.logoFallbackApplied = '1';
+        img.className = getLogoClasses(slot, 'color').img;
+        img.src = LOGO_CONFIG.fallbackUrl;
+        return;
+      }
+      if (img.dataset.logoFallbackApplied !== '2') {
+        img.dataset.logoFallbackApplied = '2';
+        img.className = getLogoClasses(slot, 'color').img;
+        img.src = 'https://placehold.co/96x96/111827/ffffff?text=rL';
+      }
+    }
+
+    // ロード画面・ヘッダー・トップバナーの全ロゴスロットを一括描画
+    function renderTeamLogos() {
+      try {
+        const heroOverlay = document.getElementById('heroLogoOverlay');
+        const hasRawSvg = Boolean(String(LOGO_CONFIG.rawSvg || '').trim());
+        const cfg = getLogoClasses('hero', LOGO_CONFIG.type);
+
+        if (heroOverlay) {
+          heroOverlay.classList.toggle('mix-blend-screen', !hasRawSvg && cfg.heroScreenBlend);
+        }
+
+        document.querySelectorAll('[data-team-logo-slot]').forEach(el => {
+          const slot = el.dataset.teamLogoSlot;
+          if (hasRawSvg) {
+            const svgCls = slot === 'hero'
+              ? (LOGO_CONFIG.type === 'white-on-black' || LOGO_CONFIG.type === 'transparent-white' ? 'logo-hero-drop' : 'logo-transparent-to-white')
+              : (LOGO_CONFIG.type === 'white-on-black' || LOGO_CONFIG.type === 'transparent-white' ? 'logo-transparent-to-black' : '');
+            el.innerHTML = `<span class="w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full ${svgCls}">${LOGO_CONFIG.rawSvg}</span>`;
+            return;
+          }
+
+          const slotStyle = getLogoClasses(slot, LOGO_CONFIG.type);
+          el.innerHTML = `<img src="${escapeHtml(LOGO_CONFIG.src)}" alt="reLove Logo" data-logo-slot="${escapeHtml(slot)}" onerror="handleTeamLogoError(this)" class="${slotStyle.img}" />`;
+        });
+      } catch (err) {
+        console.error('Logo render error:', err);
+      }
+    }
+
+    /* =========================================================================
      * 2. COMPLETE CHARACTER DB (FROM USER JSON)
      * survivors: 54キャラ / hunters: 36キャラ ((1)ファイルがハンター)
      * ========================================================================= */
@@ -678,7 +802,7 @@
           hunterChar: 'ガードNo.26',
           hunterChars: ['ガードNo.26', 'オペラ歌手'],
           survivorChar: '墓守',
-          survivorChars: ['墓守', '脱出マスター', '航空エンジニア'],
+          survivorChars: ['墓守', '脱出マスター'],
           badges: [
             { char: 'ガードNo.26', tier: 'A' },
             { char: 'オペラ歌手', tier: 'B' },
@@ -715,7 +839,7 @@
           hunterChar: '芸者',
           hunterChars: ['芸者', '蝋人形師'],
           survivorChar: 'マジシャン',
-          survivorChars: ['マジシャン', '墓守'],
+          survivorChars: ['マジシャン', '幻灯師'],
           badges: [{ char: '芸者', tier: 'B' }],
           comment: 'みーちゃんという愛称で呼ばれている。芸者Bバッジ保持。サバイバーではマジシャンを使いこなし、ハンターを翻弄する。救助質はそこそこ安定しているが、やや知識不足もある。聞いたことを素直に学んで活かすのが上手で、チームのムードメーカーでもある。',
           youtube: '',
@@ -2040,6 +2164,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       try {
+        renderTeamLogos();
         renderAll();
         const hash = (window.location.hash || '').replace('#', '');
         navigateTo(hash || 'top');
@@ -2050,6 +2175,9 @@
         document.getElementById('loadingScreen')?.classList.add('is-hidden');
       }
     });
+
+    // ロード画面に一瞬でも空白が出ないよう即時描画
+    renderTeamLogos();
   </script>
 </body>
 </html>

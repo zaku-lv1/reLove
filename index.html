@@ -140,9 +140,35 @@
       border-color: #111827;
       box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.08);
     }
+
+    /* Simple Clean Initial Loading Screen */
+    #loadingScreen {
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #loadingScreen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #loadingBarFill {
+      transition: width 0.25s ease-out;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-gray-900 selection:text-white">
+
+  <!-- ==================== LOADING SCREEN (SIMPLE MINIMAL) ==================== -->
+  <div id="loadingScreen" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center gap-4 px-6" aria-label="読み込み中" role="status">
+    <img src="https://cdn.discordapp.com/icons/1576275872414175353/de97be199a4451532f5eb3e1833b6701.webp?size=1024" alt="reLove Logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-gray-200 shadow-sm" onerror="this.onerror=null;this.src='https://placehold.co/96x96/111827/ffffff?text=rL';" />
+    <div class="text-center leading-tight">
+      <p class="font-banner font-extrabold text-2xl sm:text-3xl tracking-wider text-gray-900">reLove</p>
+      <p class="text-[11px] tracking-[0.2em] text-gray-500 mt-1">reくん大好き戦隊</p>
+    </div>
+    <div class="w-40 sm:w-48 h-[3px] rounded-full bg-gray-200 overflow-hidden mt-1">
+      <div id="loadingBarFill" class="h-full w-[12%] bg-gray-900 rounded-full"></div>
+    </div>
+    <p id="loadingStatusText" class="text-[11px] font-mono text-gray-400 tracking-wider">LOADING...</p>
+  </div>
 
   <div class="min-h-screen flex flex-col">
 
@@ -237,10 +263,12 @@
           <!-- Simple Intro & Quick Summary -->
           <div class="grid md:grid-cols-12 gap-8 items-start">
             <div class="md:col-span-8 space-y-3">
-              <h2 class="text-xs font-bold tracking-[0.18em] text-gray-400 uppercase">About</h2>
+              <h2 class="text-xs font-bold tracking-[0.18em] text-gray-400 uppercase">Welcome</h2>
               <p class="text-xl sm:text-2xl font-bold text-gray-900">reLove（reくん大好き戦隊）</p>
               <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
-                オープンチャット「第五人格ハンター組」から出発した、2026年11月結成の第五人格（Identity V）の戦隊です。ハンターだけでなくサバイバーもプレイし、14カスタムや1on1を通じて互いに成長しながら楽しく活動しています。
+                Sバッジ勢もいる実力派……なのに、なぜかツッコミどころが尽きない面々。<br class="hidden sm:inline" />
+                スキル精度でゴリ押すリーダー、頼れるはずがたまにド即死するIGL、そして濃すぎる仲間たち。<br class="hidden sm:inline" />
+                ハンターもサバイバーも全力でわいわい楽しむ、reLoveの空気感をのぞいてみませんか？
               </p>
               <div class="pt-2 flex flex-wrap gap-2.5">
                 <button onclick="navigateTo('members')" class="px-4 py-2 rounded-md bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold transition">メンバーを見る</button>
@@ -567,8 +595,15 @@
       ]
     };
 
+    const CHAR_ALIASES = {
+      '雑貨': '雑貨商',
+      '蝋人形': '蝋人形師',
+      'ボンボン': 'ガードNo.26'
+    };
+
     function normalizeCharName(str) {
-      return String(str || '').replace(/[「」『』\s　]/g, '').toLowerCase();
+      const cleaned = String(str || '').replace(/[「」『』\s　]/g, '').toLowerCase();
+      return CHAR_ALIASES[cleaned] ? CHAR_ALIASES[cleaned].replace(/[「」『』\s　]/g, '').toLowerCase() : cleaned;
     }
 
     function resolveCharacter(name, preferredFaction = null) {
@@ -625,7 +660,9 @@
           isLeader: true,
           faction: 'ハンター・サバイバー',
           hunterChar: 'フラバルー',
+          hunterChars: ['フラバルー', '歯医者'],
           survivorChar: '弓使い',
+          survivorChars: ['弓使い', '航空エンジニア'],
           badges: [{ char: 'フラバルー', tier: 'S' }],
           comment: 'reLoveのリーダー。フラバルーSバッジを保持し、サバイバーは粘着とサブ救助を担当している。ハンターでもサバイバーでもタチマワリ？ナニソレオイシイノ？と言わんばかりのスキル精度でゴリ押す姿は、普段の可愛い姿からは想像できない。',
           youtube: 'https://www.youtube.com/@re_IdentityV',
@@ -639,7 +676,9 @@
           isLeader: true,
           faction: 'ハンター・サバイバー',
           hunterChar: 'ガードNo.26',
+          hunterChars: ['ガードNo.26', 'オペラ歌手'],
           survivorChar: '墓守',
+          survivorChars: ['墓守', '脱出マスター', '航空エンジニア'],
           badges: [
             { char: 'ガードNo.26', tier: 'A' },
             { char: 'オペラ歌手', tier: 'B' },
@@ -658,7 +697,9 @@
           isLeader: false,
           faction: 'ハンター・サバイバー',
           hunterChar: '悪夢',
-          survivorChar: '脱出マスター',
+          hunterChars: ['悪夢', '夜の番人'],
+          survivorChar: '気象学者',
+          survivorChars: ['気象学者', '脱出マスター'],
           badges: [{ char: '悪夢', tier: 'C' }],
           comment: '悪夢Cバッジ所持。サバイバーは墓守や脱出マスター、気象学者などの救助キャラを使用しているが、救助狩り率が高く、立ち回りで戦犯が多いのでばっかーなと馬鹿にされることも。ただ、悪夢の判定理解度が高く、チェイスの練度は高い。これからの成長に期待。',
           youtube: '',
@@ -672,93 +713,64 @@
           isLeader: false,
           faction: 'ハンター・サバイバー',
           hunterChar: '芸者',
+          hunterChars: ['芸者', '蝋人形師'],
           survivorChar: 'マジシャン',
+          survivorChars: ['マジシャン', '墓守'],
           badges: [{ char: '芸者', tier: 'B' }],
           comment: 'みーちゃんという愛称で呼ばれている。芸者Bバッジ保持。サバイバーではマジシャンを使いこなし、ハンターを翻弄する。救助質はそこそこ安定しているが、やや知識不足もある。聞いたことを素直に学んで活かすのが上手で、チームのムードメーカーでもある。',
           youtube: '',
           x: 'https://x.com/dokoikunndai',
           discord: ''
+        },
+        {
+          id: 'haru',
+          name: 'HaRu',
+          role: 'メンバー',
+          isLeader: false,
+          faction: 'ハンター・サバイバー',
+          hunterChar: 'フールズ・ゴールド',
+          hunterChars: ['フールズ・ゴールド', '歯医者'],
+          survivorChar: '画家',
+          survivorChars: ['画家', '脱出マスター'],
+          badges: [
+            { char: 'フールズ・ゴールド', tier: 'S' },
+            { char: '歯医者', tier: 'A' },
+            { char: '雑貨商', tier: 'B' },
+            { char: 'フラバルー', tier: 'C' },
+            { char: '画家', tier: 'S' },
+            { char: '脱出マスター', tier: 'A' }
+          ],
+          comment: 'フールズ・ゴールドに関してはアジア有数の最強ハンター。ハンターもサバイバーも立ち回りや器用さに長けており、なんでも使いこなすオールラウンダー。辛口だが、それに見合う実力の持ち主。野良に対する暴言が特に酷く、ランク中のVCなんてどこを切り取っても公開できたものではない。',
+          youtube: '',
+          x: '',
+          discord: ''
         }
       ],
-      events: [
-        { date: '2027-02', type: '内イベント', title: '戦隊内ランダムキャラ縛りカスタム', desc: 'メンバーでの独自企画カスタム予定。', status: '企画中', isSample: true }
-      ],
-      news: [
-        {
-          id: 'n1', date: '2027-01-01', category: 'お知らせ',
-          title: 'reLove（reくん大好き戦隊）公式サイトを開設しました',
-          excerpt: 'メンバー紹介や実績、お問い合わせ窓口をまとめたホームページを公開しました。',
-          body: '2026年11月に結成した第五人格戦隊「reLove（reくん大好き戦隊）」の公式ホームページを開設しました。\n\n今後は活動状況やバッジ更新、戦績、動画情報などを随時反映していく予定です。各種SNSアカウントも順次整備していきます。',
-          isNew: true, isSample: false
-        },
-        {
-          id: 'n2', date: '2026-12-20', category: '活動報告',
-          title: '創設メンバー4名の保有認知バッジ集計（計7個）',
-          excerpt: 're：フラバルーS、ざく：26A / オペラB / 納棺師A / 墓守C、さかな：悪夢C、どこいくねん：芸者B',
-          body: '創設メンバー4名合計で7個の認知バッジを保持しています。\n\n・re：フラバルー S\n・ざく：ガードNo.26 A / オペラ歌手 B / 納棺師 A / 墓守 C\n・さかな：悪夢 C\n・どこいくねん：芸者 B\n\n引き続き上位維持・更新を目指して活動していきます。',
-          isNew: true, isSample: false
-        },
-        {
-          id: 'n4', date: '2026-11-15', category: '加入・脱退',
-          title: '創設メンバー4名にて「reLove」結成・活動開始',
-          excerpt: 're、ざく、さかな、どこいくねんの4名でスタートしました。',
-          body: '2026年11月、リーダーre、副リーダーざく、メンバーさかな・どこいくねんの4名で第五人格戦隊「reLove（reくん大好き戦隊）」を結成しました。',
-          isNew: false, isSample: false
-        },
-        {
-          id: 'n5', date: '2026-11-28', category: '大会告知',
-          title: '【記入例】コミュニティ大会 出場告知',
-          excerpt: '大会告知はこのカテゴリに表示されます。',
-          body: '大会名・日程・配信URLなどの告知情報を掲載するスペースです。',
-          isNew: false, isSample: true
-        }
-      ],
-      records: [
-        { year: '2026', date: '2026-11-15', category: '獲得実績', title: '戦隊「reLove」設立・保有バッジ集計', opponent: '—', format: '認知ランキング', result: 'S1 / A2 / B2 / C2', isWin: null, detail: '設立時点でハンター・サバイバー合計7個の認知バッジを保持。', isSample: false },
-        { year: '2026', date: '2026-12-06', category: '対抗戦', title: '【例】フレンドリー交流戦 第1戦', opponent: 'vs サンプル戦隊A', format: 'BO3', result: 'WIN (2-1)', isWin: true, detail: '前半後半入れ替え制での交流戦（表示確認用サンプル）。', isSample: true },
-        { year: '2026', date: '2026-12-19', category: '戦隊内イベント', title: '【例】年末戦隊内カスタム企画', opponent: '戦隊内', format: 'カスタム', result: '開催済', isWin: null, detail: 'メンバー同士で楽しむ独自ルールカスタム（サンプル）。', isSample: true },
-        { year: '2027', date: '2027-01-10', category: '大会出場', title: '【例】ウィンターコミュニティ杯', opponent: '出場予定', format: 'BO3', result: '準備中', isWin: null, detail: '開催・出場後に随時更新予定です。', isSample: true }
-      ],
-      contents: [
-        { id: 'c1', date: '2027-01-01', category: '公式YouTube', title: '【準備中】reLove 戦隊紹介動画', member: 'reLove 全員', duration: '05:00', mainChar: 'フラバルー', youtubeId: '', desc: '4名の紹介と今後の目標をまとめた動画枠。', isSample: true },
-        { id: 'c2', date: '2026-12-22', category: 'ハイライト・切り抜き', title: '【予定】フラバルーSバッジ 立ち回り集', member: 're', duration: '03:42', mainChar: 'フラバルー', youtubeId: '', desc: '好プレー切り抜き予定枠。', isSample: true },
-        { id: 'c3', date: '2026-12-18', category: 'メンバー配信', title: '【予定】ガードNo.26 / 納棺師 夜ランク配信', member: 'ざく', duration: '02:15:00', mainChar: 'ガードNo.26', youtubeId: '', desc: '夜ランク時間帯の配信アーカイブ予定。', isSample: true },
-        { id: 'c4', date: '2026-12-12', category: 'ハイライト・切り抜き', title: '【予定】脱出マスター 連携・救助集', member: 'さかな', duration: '04:18', mainChar: '脱出マスター', youtubeId: '', desc: '連携シーンまとめ予定枠。', isSample: true },
-        { id: 'c5', date: '2026-12-08', category: '大会動画', title: '【予定】芸者Bバッジ 対抗戦アーカイブ', member: 'どこいくねん', duration: '14:25', mainChar: '芸者', youtubeId: '', desc: '対抗戦アーカイブ予定枠。', isSample: true },
-        { id: 'c6', date: '2026-12-01', category: '戦隊企画', title: '【予定】戦隊内カスタム企画動画', member: 're / どこいくねん', duration: '18:06', mainChar: '弓使い', youtubeId: '', desc: '独自ルールカスタム企画予定枠。', isSample: true }
-      ],
+      records: [],
+      news: [],
+      contents: [],
+      events: [],
       recruit: {
-        statusText: '現在募集停止中',
         isOpen: false,
-        roles: [
-          { title: 'サバイバー枠', priority: '停止中', desc: '夜ランクやカスタムに一緒に参加できる方。' },
-          { title: 'ハンター枠（サブ・交代）', priority: '停止中', desc: '幅広く使える方歓迎。' },
-          { title: '二刀流プレイヤー', priority: '停止中', desc: 'ハンター・サバイバー両方を楽しむ仲間。' },
-          { title: '裏方・編集・マネージャー', priority: '停止中', desc: '日程調整や切り抜き編集、ロゴ制作など。' }
-        ],
-        requirements: [
-          'マナーを守り、味方へのリスペクトを持てる方',
-          '戦隊の雰囲気を一緒に楽しめる方',
-          'カスタムやランク戦に参加しやすい方',
-          'Discordでの連絡・VC（聞き専は応相談）が可能な方',
-          '段位・バッジは相談の上決定（人柄重視）'
-        ]
+        statusText: '現在募集停止中',
+        roles: [],
+        requirements: []
       }
     };
 
     /* =========================================================================
-     * 4. STATE
+     * 4. APPLICATION STATE
      * ========================================================================= */
     let DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    let currentDataSource = 'デフォルト内蔵データ';
     let currentPage = 'top';
+    let currentDataSource = 'デフォルト内蔵データ';
     let recordCategoryFilter = 'all';
     let recordYearFilter = 'all';
     let newsCategoryFilter = 'all';
     let contentsCategoryFilter = 'all';
 
     /* =========================================================================
-     * 5. UTILITIES
+     * 5. COMMON HELPERS
      * ========================================================================= */
     function escapeHtml(str) {
       return String(str ?? '')
@@ -1009,6 +1021,50 @@
       }
     }
 
+    // 立ち絵サイズを確定し、足元または頭頂を基準に中央配置する
+    function applyStandingPosition(img, imgH) {
+      const meta = img?._standingMeta;
+      if (!meta) return;
+      const imgW = imgH * meta.aspect;
+      const leftPx = meta.contW * 0.5 - imgW * meta.focusX;
+      const topByHead = meta.topPad - imgH * meta.minY;
+      const topByFoot = meta.contH - meta.bottomPad - imgH * meta.maxY;
+
+      // 高さ方向に収まるときは足元を下端に自然に着地させ、足りないときは頭が切れない位置を優先
+      const topPx = (meta.alignFoot && topByFoot >= topByHead) ? topByFoot : topByHead;
+
+      img.style.width = `${imgW.toFixed(1)}px`;
+      img.style.height = `${imgH.toFixed(1)}px`;
+      img.style.left = `${leftPx.toFixed(1)}px`;
+      img.style.top = `${topPx.toFixed(1)}px`;
+      img.style.maxWidth = 'none';
+      img.style.transform = 'none';
+      img.classList.add('is-ready');
+    }
+
+    // メンバーカードのハンター／サバイバー対でサバイバーが大きく見えないよう高さを補正する
+    function enforceMemberPairBalance(pairEl) {
+      if (!pairEl) return;
+      const hunterImg = pairEl.querySelector('img[data-standing-faction="hunter"]');
+      const survivorImg = pairEl.querySelector('img[data-standing-faction="survivor"]');
+      if (!hunterImg?._standingMeta || !survivorImg?._standingMeta) return;
+
+      const hMeta = hunterImg._standingMeta;
+      const sMeta = survivorImg._standingMeta;
+      const hSpan = Math.max(0.18, hMeta.maxY - hMeta.minY);
+      const sSpan = Math.max(0.18, sMeta.maxY - sMeta.minY);
+      const hVisibleH = hMeta.imgH * hSpan;
+      const sVisibleH = sMeta.imgH * sSpan;
+      const maxSurvivorVisibleH = hVisibleH * 0.80;
+
+      const balancedSurvivorImgH = sVisibleH > maxSurvivorVisibleH
+        ? maxSurvivorVisibleH / sSpan
+        : sMeta.imgH;
+
+      applyStandingPosition(hunterImg, hMeta.imgH);
+      applyStandingPosition(survivorImg, balancedSurvivorImgH);
+    }
+
     function computeAndApplyStandingLayout(img) {
       if (!img || !img.complete || !img.naturalWidth || !img.naturalHeight) return;
       const container = img.parentElement;
@@ -1022,18 +1078,28 @@
       const natH = img.naturalHeight;
       const aspect = natW / natH;
       const mode = img.dataset.standingMode || 'hero';
+      const faction = img.dataset.standingFaction || '';
       const charName = img.dataset.standingChar || '';
       const override = STANDING_MANUAL_OVERRIDES[charName] || null;
       const bounds = extractStandingBounds(img);
 
-      // モードごとの余白とサイズ制約（頭がラベルに被らず、左右も過度に切れない範囲）
+      // モード・陣営ごとの余白とサイズ制約（メンバーカードではハンターを大きく、サバイバーを小さめに調整）
       const cfg = mode === 'thumb'
         ? { topPad: contH * 0.06, bottomPad: 0, heightFill: 1.38, widthFill: 0.72, alignFoot: false }
         : mode === 'member'
-          ? { topPad: Math.max(26, contH * 0.12), bottomPad: 0, heightFill: 0.98, widthFill: 1.02, alignFoot: true }
+          ? (faction === 'hunter'
+              ? { topPad: Math.max(24, contH * 0.09), bottomPad: 0, heightFill: 0.96, widthFill: 1.24, alignFoot: true }
+              : faction === 'survivor'
+                ? { topPad: Math.max(24, contH * 0.09), bottomPad: 0, heightFill: 0.78, widthFill: 0.88, alignFoot: true }
+                : { topPad: Math.max(26, contH * 0.12), bottomPad: 0, heightFill: 0.94, widthFill: 1.02, alignFoot: true })
           : { topPad: Math.max(38, contH * 0.145), bottomPad: 0, heightFill: 0.98, widthFill: 1.00, alignFoot: true };
 
       const usableH = Math.max(40, contH - cfg.topPad - cfg.bottomPad);
+      const factionScale = (mode === 'member' && faction === 'survivor')
+        ? 0.78
+        : (mode === 'member' && faction === 'hunter')
+          ? 1.02
+          : 1.0;
 
       let imgH;
       let focusX;
@@ -1058,41 +1124,33 @@
         // CORS未許可時のフォールバック：横長公式立ち絵はキャラが左寄り（約24%付近）にいる想定で補正
         if (aspect >= 1.25) {
           focusX = override?.focusX ?? 0.24;
-          imgH = Math.min(contH * (mode === 'thumb' ? 1.55 : 1.06), contW * 2.2) * (override?.scaleBoost || 1);
+          imgH = Math.min(contH * (mode === 'thumb' ? 1.55 : 1.06 * factionScale), contW * 2.2 * factionScale) * (override?.scaleBoost || 1);
           minY = 0.06;
           maxY = 0.96;
         } else if (aspect >= 1.05) {
           focusX = override?.focusX ?? 0.32;
-          imgH = contH * (mode === 'thumb' ? 1.45 : 1.02) * (override?.scaleBoost || 1);
+          imgH = contH * (mode === 'thumb' ? 1.45 : 1.02 * factionScale) * (override?.scaleBoost || 1);
           minY = 0.05;
           maxY = 0.96;
         } else {
           focusX = override?.focusX ?? 0.50;
-          imgH = contH * (mode === 'thumb' ? 1.35 : 0.94) * (override?.scaleBoost || 1);
+          imgH = contH * (mode === 'thumb' ? 1.35 : 0.94 * factionScale) * (override?.scaleBoost || 1);
           minY = 0.03;
           maxY = 0.97;
         }
       }
 
-      const imgW = imgH * aspect;
-      const leftPx = contW * 0.5 - imgW * focusX;
-      const topByHead = cfg.topPad - imgH * minY;
-      const topByFoot = contH - cfg.bottomPad - imgH * maxY;
-
-      // 高さ方向に収まるときは足元を下端に自然に着地させ、足りないときは頭が切れない位置を優先
-      const topPx = (cfg.alignFoot && topByFoot >= topByHead) ? topByFoot : topByHead;
-
-      img.style.width = `${imgW.toFixed(1)}px`;
-      img.style.height = `${imgH.toFixed(1)}px`;
-      img.style.left = `${leftPx.toFixed(1)}px`;
-      img.style.top = `${topPx.toFixed(1)}px`;
-      img.style.maxWidth = 'none';
-      img.style.transform = 'none';
-      img.classList.add('is-ready');
+      img._standingMeta = {
+        contW, contH, aspect, focusX, minY, maxY, imgH,
+        topPad: cfg.topPad, bottomPad: cfg.bottomPad, alignFoot: cfg.alignFoot
+      };
+      applyStandingPosition(img, imgH);
     }
 
     function handleStandingImgLoad(img) {
       computeAndApplyStandingLayout(img);
+      const pairEl = img.closest('[data-member-pair]');
+      if (pairEl) enforceMemberPairBalance(pairEl);
     }
 
     function handleStandingImgError(img) {
@@ -1125,6 +1183,9 @@
           computeAndApplyStandingLayout(img);
         }
       });
+      document.querySelectorAll('[data-member-pair]').forEach(pair => {
+        enforceMemberPairBalance(pair);
+      });
     }
 
     /* =========================================================================
@@ -1152,18 +1213,38 @@
           faction: 'hunter'
         });
       });
-      grid.className = 'relative w-full max-w-[1440px] mx-auto grid grid-cols-2 auto-rows-[260px] sm:auto-rows-auto sm:grid-cols-4 sm:min-h-[500px] lg:min-h-[580px]';
 
+      const count = panels.length;
+      // メンバー数に応じてPCでの列数とスマホでの端数調整を自動切り替え
+      if (count === 5) {
+        grid.className = 'relative w-full max-w-[1440px] mx-auto grid grid-cols-2 auto-rows-[250px] md:auto-rows-auto md:grid-cols-5 md:min-h-[500px] lg:min-h-[560px]';
+      } else if (count === 6) {
+        grid.className = 'relative w-full max-w-[1440px] mx-auto grid grid-cols-2 auto-rows-[250px] md:auto-rows-auto md:grid-cols-6 md:min-h-[500px] lg:min-h-[560px]';
+      } else if (count >= 7) {
+        grid.className = 'relative w-full max-w-[1440px] mx-auto grid grid-cols-2 auto-rows-[240px] md:auto-rows-auto md:grid-cols-4 lg:grid-cols-7 md:min-h-[480px] lg:min-h-[540px]';
+      } else {
+        grid.className = 'relative w-full max-w-[1440px] mx-auto grid grid-cols-2 auto-rows-[260px] sm:auto-rows-auto sm:grid-cols-4 sm:min-h-[500px] lg:min-h-[580px]';
+      }
+
+      const useMd = count >= 5;
       grid.innerHTML = panels.map((p, idx) => {
         const ch = resolveCharacter(p.char, p.faction);
-        const topBorder = idx >= 2 ? 'border-t sm:border-t-0 border-white/15' : '';
-        const leftBorder = idx % 2 === 1
-          ? 'border-l border-white/20'
-          : idx > 0
-            ? 'sm:border-l sm:border-white/20'
-            : '';
+        const isOddLast = count % 2 === 1 && idx === count - 1;
+        const spanClass = isOddLast
+          ? (useMd ? 'col-span-2 md:col-span-1' : 'col-span-2 sm:col-span-1')
+          : '';
+        const topBorder = idx >= 2
+          ? (useMd ? 'border-t md:border-t-0 border-white/15' : 'border-t sm:border-t-0 border-white/15')
+          : '';
+        const leftBorder = isOddLast
+          ? (useMd ? 'md:border-l md:border-white/20' : 'sm:border-l sm:border-white/20')
+          : idx % 2 === 1
+            ? 'border-l border-white/20'
+            : idx > 0
+              ? (useMd ? 'md:border-l md:border-white/20' : 'sm:border-l sm:border-white/20')
+              : '';
         return `
-          <div class="relative overflow-hidden ${topBorder} ${leftBorder} h-full pointer-events-none select-none">
+          <div class="relative overflow-hidden ${spanClass} ${topBorder} ${leftBorder} h-full pointer-events-none select-none">
             <!-- Member Name Centered at Top -->
             <div class="absolute top-3 sm:top-6 inset-x-0 z-20 text-center px-2">
               <span class="font-bold text-xs sm:text-base lg:text-lg text-white tracking-wide banner-text-shadow block truncate">
@@ -1219,10 +1300,47 @@
     function renderMembersPage() {
       const filtered = DATA.members;
 
+      // 重複除去しつつメインキャラを常に先頭（一番上）に配置するヘルパー
+      const normalizeCharList = (arr, mainName) => {
+        const list = Array.isArray(arr) && arr.length ? [...arr] : (mainName ? [mainName] : []);
+        const mainKey = normalizeCharName(mainName);
+        const seen = new Set();
+        const unique = list.filter(name => {
+          const key = normalizeCharName(name);
+          if (!key || seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+        if (mainKey) {
+          const mainIdx = unique.findIndex(name => normalizeCharName(name) === mainKey);
+          if (mainIdx > 0) {
+            const [mainItem] = unique.splice(mainIdx, 1);
+            unique.unshift(mainItem);
+          } else if (mainIdx === -1 && mainName) {
+            unique.unshift(mainName);
+          }
+        }
+        return unique;
+      };
+
       // Clean Full-Width Roster Cards
       document.getElementById('membersGrid').innerHTML = filtered.map(m => {
         const hChar = resolveCharacter(m.hunterChar, 'hunter');
         const sChar = resolveCharacter(m.survivorChar, 'survivor');
+        const hList = normalizeCharList(m.hunterChars, m.hunterChar);
+        const sList = normalizeCharList(m.survivorChars, m.survivorChar);
+
+        const renderCharChips = (names, faction, mainName) => names.map(rawName => {
+          const ch = resolveCharacter(rawName, faction);
+          const isMain = normalizeCharName(rawName) === normalizeCharName(mainName);
+          return `
+            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-gray-50 border ${isMain ? 'border-gray-900' : 'border-gray-200'}">
+              <img src="${escapeHtml(ch.iconUrl)}" alt="${escapeHtml(ch.name)}" onerror="this.onerror=null;this.src='https://placehold.co/32x32/e5e7eb/374151?text=C';" class="w-7 h-7 rounded-sm object-cover bg-white border border-gray-200 shrink-0" />
+              <span class="text-xs font-semibold text-gray-900 whitespace-nowrap">${escapeHtml(rawName)}</span>
+              ${isMain ? '<span class="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded bg-gray-900 text-white leading-none shrink-0">MAIN</span>' : ''}
+            </div>
+          `;
+        }).join('');
 
         const badgeRows = (m.badges || []).map(b => {
           const bc = resolveCharacter(b.char);
@@ -1264,7 +1382,7 @@
         return `
           <article class="border border-gray-200 rounded-xl bg-white overflow-hidden flex flex-col md:flex-row shadow-sm">
             <!-- Dual Display Standing Art Side -->
-            <div class="relative w-full md:w-[45%] h-72 md:h-auto md:min-h-[340px] split-banner-bg overflow-hidden flex border-b md:border-b-0 md:border-r border-gray-200">
+            <div data-member-pair="true" class="relative w-full md:w-[45%] h-72 md:h-auto md:min-h-[360px] split-banner-bg overflow-hidden flex border-b md:border-b-0 md:border-r border-gray-200">
               <div class="w-1/2 h-full relative overflow-hidden border-r border-white/10">
                 <span class="absolute top-2.5 left-2.5 text-[10px] font-bold text-white/60 tracking-wider z-10 pointer-events-none">HUNTER</span>
                 <img
@@ -1272,6 +1390,7 @@
                   crossorigin="anonymous"
                   data-standing-src="${escapeHtml(hChar.standingUrl)}"
                   data-standing-mode="member"
+                  data-standing-faction="hunter"
                   data-standing-char="${escapeHtml(m.hunterChar)}"
                   alt="${escapeHtml(hChar.name)}"
                   onload="handleStandingImgLoad(this)"
@@ -1286,6 +1405,7 @@
                   crossorigin="anonymous"
                   data-standing-src="${escapeHtml(sChar.standingUrl)}"
                   data-standing-mode="member"
+                  data-standing-faction="survivor"
                   data-standing-char="${escapeHtml(m.survivorChar)}"
                   alt="${escapeHtml(sChar.name)}"
                   onload="handleStandingImgLoad(this)"
@@ -1308,27 +1428,25 @@
               <!-- Comment -->
               <p class="text-sm text-gray-700 leading-relaxed">${escapeHtml(m.comment)}</p>
 
-              <div class="grid xl:grid-cols-2 gap-6 pt-2">
-                <!-- Main Characters -->
-                <div class="space-y-2 text-sm">
-                  <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">得意キャラ</p>
-                  <div class="flex flex-col gap-2">
-                    <div class="flex items-center gap-3">
-                      <img src="${escapeHtml(hChar.iconUrl)}" alt="${escapeHtml(hChar.name)}" class="w-8 h-8 rounded-md object-cover border border-gray-200" />
-                      <span class="text-gray-900 font-semibold">${escapeHtml(m.hunterChar)}</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                      <img src="${escapeHtml(sChar.iconUrl)}" alt="${escapeHtml(sChar.name)}" class="w-8 h-8 rounded-md object-cover border border-gray-200" />
-                      <span class="text-gray-900 font-semibold">${escapeHtml(m.survivorChar)}</span>
-                    </div>
+              <!-- Used Characters (Hunter & Survivor) -->
+              <div class="space-y-3 pt-1">
+                <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">使用キャラ</p>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="space-y-2">
+                    <p class="text-[10px] font-bold text-gray-500 tracking-wider">HUNTER</p>
+                    <div class="flex flex-col gap-1.5">${renderCharChips(hList, 'hunter', m.hunterChar)}</div>
+                  </div>
+                  <div class="space-y-2">
+                    <p class="text-[10px] font-bold text-gray-500 tracking-wider">SURVIVOR</p>
+                    <div class="flex flex-col gap-1.5">${renderCharChips(sList, 'survivor', m.survivorChar)}</div>
                   </div>
                 </div>
+              </div>
 
-                <!-- Earned Badges -->
-                <div class="space-y-2">
-                  <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">獲得バッジ</p>
-                  <div class="flex flex-wrap gap-2">${badgeRows || '<span class="text-sm text-gray-500">なし</span>'}</div>
-                </div>
+              <!-- Earned Badges -->
+              <div class="space-y-2 pt-1">
+                <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">獲得バッジ</p>
+                <div class="flex flex-wrap gap-2">${badgeRows || '<span class="text-sm text-gray-500">なし</span>'}</div>
               </div>
 
               <!-- Bottom Row: SNS -->
@@ -1709,7 +1827,9 @@
           isLeader: /リーダー/.test(String(r.role || '')) || parseBool(r.isLeader),
           faction: String(r.faction || 'ハンター・サバイバー'),
           hunterChar: String(r.hunterChar || ''),
+          hunterChars: String(r.hunterChars || r.hunterChar || '').split(/[|｜、,]/).map(s => s.trim()).filter(Boolean),
           survivorChar: String(r.survivorChar || ''),
+          survivorChars: String(r.survivorChars || r.survivorChar || '').split(/[|｜、,]/).map(s => s.trim()).filter(Boolean),
           badges: parseBadgesField(r.badges),
           comment: String(r.comment || ''),
           youtube: String(r.youtube || ''),
@@ -1830,8 +1950,14 @@
       const esc = v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, '\\n');
       let h = [], rows = [];
       if (key === 'members') {
-        h = ['id', 'name', 'role', 'faction', 'hunterChar', 'survivorChar', 'badges', 'comment', 'youtube', 'x', 'discord'];
-        rows = DATA.members.map(m => [m.id, m.name, m.role, m.faction, m.hunterChar, m.survivorChar, (m.badges || []).map(b => `${b.char}:${b.tier}`).join('|'), m.comment, m.youtube, m.x, m.discord || '']);
+        h = ['id', 'name', 'role', 'faction', 'hunterChar', 'hunterChars', 'survivorChar', 'survivorChars', 'badges', 'comment', 'youtube', 'x', 'discord'];
+        rows = DATA.members.map(m => [
+          m.id, m.name, m.role, m.faction,
+          m.hunterChar, (m.hunterChars || [m.hunterChar]).join('|'),
+          m.survivorChar, (m.survivorChars || [m.survivorChar]).join('|'),
+          (m.badges || []).map(b => `${b.char}:${b.tier}`).join('|'),
+          m.comment, m.youtube, m.x, m.discord || ''
+        ]);
       } else if (key === 'news') {
         h = ['id', 'date', 'category', 'title', 'excerpt', 'body', 'isNew', 'isSample'];
         rows = DATA.news.map(n => [n.id, n.date, n.category, n.title, n.excerpt, n.body, n.isNew, n.isSample]);
@@ -1849,8 +1975,63 @@
     }
 
     /* =========================================================================
-     * 9. INIT
+     * 9. INIT & SIMPLE LOADING SCREEN
      * ========================================================================= */
+    function initLoadingScreen() {
+      const screen = document.getElementById('loadingScreen');
+      const bar = document.getElementById('loadingBarFill');
+      const status = document.getElementById('loadingStatusText');
+      if (!screen) return;
+
+      const startTime = Date.now();
+      const MIN_MS = 550;
+      const MAX_MS = 2200;
+      let finished = false;
+
+      const dismiss = () => {
+        if (finished) return;
+        finished = true;
+        if (bar) bar.style.width = '100%';
+        if (status) status.textContent = 'READY';
+        const wait = Math.max(0, MIN_MS - (Date.now() - startTime));
+        setTimeout(() => {
+          layoutAllStandingImages();
+          screen.classList.add('is-hidden');
+          setTimeout(() => { screen.style.display = 'none'; }, 500);
+        }, wait + 120);
+      };
+
+      try {
+        const heroImgs = Array.from(document.querySelectorAll('#heroBannerGrid img.standing-img'));
+        if (!heroImgs.length) {
+          dismiss();
+          return;
+        }
+        let settled = 0;
+        const update = () => {
+          settled++;
+          const pct = Math.min(96, Math.round(15 + (settled / heroImgs.length) * 81));
+          if (bar) bar.style.width = `${pct}%`;
+          if (settled >= heroImgs.length) dismiss();
+        };
+
+        heroImgs.forEach(img => {
+          if (img.complete) {
+            update();
+          } else {
+            img.addEventListener('load', update, { once: true });
+            img.addEventListener('error', update, { once: true });
+          }
+        });
+
+        // 外部画像が遅い場合でも必ず解除されるフェイルセーフ
+        setTimeout(dismiss, MAX_MS);
+      } catch (err) {
+        console.error('Loading screen error:', err);
+        dismiss();
+      }
+    }
+
     let __resizeTimer = null;
     window.addEventListener('resize', () => {
       clearTimeout(__resizeTimer);
@@ -1862,9 +2043,11 @@
         renderAll();
         const hash = (window.location.hash || '').replace('#', '');
         navigateTo(hash || 'top');
+        initLoadingScreen();
         if (SPREADSHEET_CONFIG.gasWebAppUrl) loadFromGasUrl(SPREADSHEET_CONFIG.gasWebAppUrl);
       } catch (err) {
         console.error(err);
+        document.getElementById('loadingScreen')?.classList.add('is-hidden');
       }
     });
   </script>

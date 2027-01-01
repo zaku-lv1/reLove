@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>reLove｜reくん大好き戦隊</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Clean Sans-Serif + Condensed Display Font for Banner Text Only -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+            banner: ['Barlow Condensed', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Minimal Custom Styles (Banner Composition & Subtle Transitions) -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      color: #111827;
+      background-color: #ffffff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Reference-inspired Split-Column Dark Standing-Art Header Banner */
+    .split-banner-bg {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(56, 81, 112, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 35%, rgba(45, 62, 84, 0.32), transparent 48%),
+        linear-gradient(180deg, #0d1117 0%, #17202c 52%, #0c1016 100%);
+    }
+
+    .banner-vignette {
+      background:
+        linear-gradient(180deg, rgba(8, 11, 16, 0.72) 0%, rgba(8, 11, 16, 0.05) 26%, rgba(8, 11, 16, 0.1) 66%, rgba(8, 11, 16, 0.88) 100%);
+    }
+
+    .banner-text-shadow {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .banner-logo-shadow {
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.9));
+    }
+
+    /* Subtle Character Standing Drop Shadow (No Colored Glow) */
+    .stand-clean {
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+    }
+
+    /* Smooth Fade-in After Dynamic Standing-Art Positioning */
+    .standing-img {
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+      will-change: transform, opacity;
+    }
+    .standing-img.is-ready {
+      opacity: 1;
+    }
+
+    /* Clean Active Nav Tab */
+    .nav-link {
+      position: relative;
+      color: #4b5563;
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover {
+      color: #111827;
+    }
+    .nav-link.active {
+      color: #111827;
+      font-weight: 700;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: #111827;
+    }
+
+    /* Simple Page Transition */
+    .page-section {
+      display: none;
+      animation: fadeSimple 0.2s ease-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeSimple {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Minimal Clean Badge Chips */
+    .badge-chip-S { background-color: #111827; color: #f9fafb; border: 1px solid #111827; }
+    .badge-chip-A { background-color: #374151; color: #ffffff; border: 1px solid #374151; }
+    .badge-chip-B { background-color: #e5e7eb; color: #1f2937; border: 1px solid #d1d5db; }
+    .badge-chip-C { background-color: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
+
+    /* Clean Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Clean Form Inputs */
+    .clean-input {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #111827;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .clean-input:focus {
+      outline: none;
+      border-color: #111827;
+      box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.08);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gray-900 selection:text-white">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER (SIMPLE FLAT NAVIGATION) ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between h-14 sm:h-16 gap-4">
+
+          <!-- Simple Team Brand -->
+          <button onclick="navigateTo('top')" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
+            <img src="https://cdn.discordapp.com/icons/1576275872414175353/de97be199a4451532f5eb3e1833b6701.webp?size=1024" alt="reLove Logo" class="w-8 h-8 rounded-md object-cover border border-gray-200" />
+            <div class="leading-tight">
+              <span class="block font-banner font-bold text-xl tracking-wide text-gray-900 leading-none">reLove</span>
+              <span class="block text-[10px] text-gray-500 mt-0.5">reくん大好き戦隊</span>
+            </div>
+          </button>
+
+          <!-- Desktop Nav (8 Pages) -->
+          <nav class="hidden lg:flex items-center gap-6 h-full" aria-label="メインメニュー">
+            <button data-nav="top" onclick="navigateTo('top')" class="nav-link h-full px-1 text-xs font-medium tracking-wider">TOP</button>
+            <button data-nav="about" onclick="navigateTo('about')" class="nav-link h-full px-1 text-xs font-medium tracking-wider">ABOUT</button>
+            <button data-nav="members" onclick="navigateTo('members')" class="nav-link h-full px-1 text-xs font-medium tracking-wider">MEMBERS</button>
+          <!-- Desktop Nav (3 Pages) -->
+          <nav class="hidden lg:flex items-center gap-6 h-full" aria-label="メインメニュー">
+            <button data-nav="top" onclick="navigateTo('top')" class="nav-link h-full px-1 text-xs font-medium tracking-wider">TOP</button>
+            <button data-nav="about" onclick="navigateTo('about')" class="nav-link h-full px-1 text-xs font-medium tracking-wider">ABOUT</button>
+            <button data-nav="members" onclick="navigateTo('members')" class="nav-link h-full px-1 text-xs font-medium tracking-wider">MEMBERS</button>
+          </nav>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="toggleMobileMenu()" aria-label="メニュー" class="lg:hidden w-9 h-9 rounded-md border border-gray-300 bg-white text-gray-700 flex items-center justify-center hover:bg-gray-50 transition">
+              <i id="mobileMenuIcon" class="fa-solid fa-bars text-sm"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-200 bg-white">
+        <div class="max-w-7xl mx-auto px-4 py-3 grid grid-cols-3 gap-1.5 text-sm">
+          <button data-nav-mobile="top" onclick="navigateTo('top', true)" class="mobile-nav-btn p-2.5 rounded-md text-left hover:bg-gray-100">
+            <span class="block font-bold text-xs tracking-wider text-gray-900">TOP</span>
+            <span class="block text-[11px] text-gray-500">トップ</span>
+          </button>
+          <button data-nav-mobile="about" onclick="navigateTo('about', true)" class="mobile-nav-btn p-2.5 rounded-md text-left hover:bg-gray-100">
+            <span class="block font-bold text-xs tracking-wider text-gray-900">ABOUT</span>
+            <span class="block text-[11px] text-gray-500">戦隊紹介</span>
+          </button>
+          <button data-nav-mobile="members" onclick="navigateTo('members', true)" class="mobile-nav-btn p-2.5 rounded-md text-left hover:bg-gray-100">
+            <span class="block font-bold text-xs tracking-wider text-gray-900">MEMBERS</span>
+            <span class="block text-[11px] text-gray-500">メンバー紹介</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 w-full">
+
+      <!-- ==================================================== -->
+      <!-- 1. TOP｜トップページ -->
+      <!-- ==================================================== -->
+      <section id="page-top" class="page-section active">
+
+        <!-- Full-Width Split-Column Standing Art Header Banner (Reference Style) -->
+        <div class="split-banner-bg relative w-full overflow-hidden border-b border-gray-800">
+          <!-- Vertical Split Columns Container -->
+          <div id="heroBannerGrid" class="relative w-full max-w-[1440px] mx-auto grid grid-cols-2 auto-rows-[260px] sm:auto-rows-auto sm:grid-cols-4 sm:min-h-[500px] lg:min-h-[580px]">
+            <!-- Populated dynamically with crisp standing-art columns -->
+          </div>
+
+          <!-- Top/Bottom Subtle Vignette Overlays -->
+          <div class="pointer-events-none absolute inset-0 banner-vignette"></div>
+
+          <!-- Center Bottom Provisional Logo Lockup (Matches Reference Layout) -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-3 sm:bottom-6 z-20 flex flex-col items-center justify-center banner-logo-shadow px-4">
+            <div class="flex items-center justify-center">
+              <img src="https://cdn.discordapp.com/icons/1576275872414175353/de97be199a4451532f5eb3e1833b6701.webp?size=1024" alt="reLove Logo" class="w-16 h-16 sm:w-24 sm:h-24 rounded-lg object-cover drop-shadow-md mb-2" />
+            </div>
+            <h1 class="font-banner font-extrabold text-2xl sm:text-4xl tracking-wider text-white leading-none mt-1 banner-text-shadow">reLove</h1>
+            <p class="text-[11px] sm:text-xs text-gray-200 tracking-widest mt-1 banner-text-shadow">reくん大好き戦隊</p>
+          </div>
+
+          <!-- Corner Labels ("TEAM PROFILE" style matching reference image) -->
+          <div class="pointer-events-none hidden sm:block absolute bottom-4 left-6 z-20 font-banner font-bold text-sm lg:text-base tracking-widest text-white/85 uppercase banner-text-shadow">
+            TEAM PROFILE
+          </div>
+          <div class="pointer-events-none hidden sm:block absolute bottom-4 right-6 z-20 font-banner font-bold text-sm lg:text-base tracking-widest text-white/85 uppercase banner-text-shadow">
+            EST. 2026.11
+          </div>
+        </div>
+
+        <!-- TOP Main Content Body (Clean White Minimal Layout) -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
+
+          <!-- Simple Intro & Quick Summary -->
+          <div class="grid md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-8 space-y-3">
+              <h2 class="text-xs font-bold tracking-[0.18em] text-gray-400 uppercase">About</h2>
+              <p class="text-xl sm:text-2xl font-bold text-gray-900">reLove（reくん大好き戦隊）</p>
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                オープンチャット「第五人格ハンター組」から出発した、2026年11月結成の第五人格（Identity V）の戦隊です。ハンターだけでなくサバイバーもプレイし、14カスタムや1on1を通じて互いに成長しながら楽しく活動しています。
+              </p>
+              <div class="pt-2 flex flex-wrap gap-2.5">
+                <button onclick="navigateTo('members')" class="px-4 py-2 rounded-md bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold transition">メンバーを見る</button>
+                <button onclick="navigateTo('about')" class="px-4 py-2 rounded-md border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 text-xs font-semibold transition">戦隊紹介を見る</button>
+              </div>
+            </div>
+            <div id="topQuickStats" class="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-3 border-t md:border-t-0 md:border-l border-gray-200 pt-6 md:pt-0 md:pl-8">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- 2. ABOUT｜戦隊紹介 -->
+      <!-- ==================================================== -->
+      <section id="page-about" class="page-section">
+        <div class="bg-gray-50 border-b border-gray-200 py-10 sm:py-12">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <p class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase">About</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">戦隊紹介</h2>
+          </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+          <!-- Concept -->
+          <div class="space-y-4">
+            <h3 class="text-base font-bold text-gray-900 border-b border-gray-200 pb-2">活動方針・コンセプト</h3>
+            <p id="aboutConceptText" class="text-sm sm:text-base text-gray-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Basic Profile Table -->
+          <div>
+            <h3 class="text-base font-bold text-gray-900 border-b border-gray-200 pb-2 mb-4">戦隊概要</h3>
+            <dl id="aboutSpecList" class="divide-y divide-gray-200 border-b border-gray-200 text-sm">
+              <!-- Populated by JS -->
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- 3. MEMBERS｜メンバー紹介 (Clean Wix-style Roster) -->
+      <!-- ==================================================== -->
+      <section id="page-members" class="page-section">
+        <!-- Slim Dark Split Header Echo on Members Page -->
+        <div class="bg-gray-50 border-b border-gray-200 py-10 sm:py-12">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <p class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase">Members</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">メンバー紹介</h2>
+          </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <!-- Full-width Member Cards (No Modal required) -->
+          <div id="membersGrid" class="grid grid-cols-1 gap-8 sm:gap-12">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-gray-200 bg-gray-50 mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="font-banner font-bold text-lg text-gray-900 tracking-wide">reLove</span>
+            <span class="text-xs text-gray-500 ml-2">reくん大好き戦隊（EST. 2026.11）</span>
+          </div>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-500">
+            <button onclick="navigateTo('top')" class="hover:text-gray-900">TOP</button>
+            <button onclick="navigateTo('about')" class="hover:text-gray-900">ABOUT</button>
+            <button onclick="navigateTo('members')" class="hover:text-gray-900">MEMBERS</button>
+          </div>
+        </div>
+        <div class="border-t border-gray-200 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-gray-500">
+          <p>© 2026–2027 reLove. キャラクター画像の著作権は NetEase Games / Identity V に帰属します。</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- News Modal -->
+  <div id="newsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'newsModal')">
+    <div class="bg-white rounded-lg border border-gray-200 shadow-xl max-w-xl w-full max-h-[88vh] overflow-y-auto relative p-6 sm:p-8">
+      <button onclick="closeModal('newsModal')" aria-label="閉じる" class="absolute top-3 right-3 w-8 h-8 rounded-md border border-gray-200 text-gray-600 hover:bg-gray-100 flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+      <div id="newsModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Content Modal -->
+  <div id="contentModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'contentModal')">
+    <div class="bg-white rounded-lg border border-gray-200 shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative p-5 sm:p-6">
+      <button onclick="closeModal('contentModal')" aria-label="閉じる" class="absolute top-3 right-3 w-8 h-8 rounded-md border border-gray-200 text-gray-600 hover:bg-gray-100 flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+      <div id="contentModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Message Output Modal -->
+  <div id="messageOutputModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'messageOutputModal')">
+    <div class="bg-white rounded-lg border border-gray-200 shadow-xl max-w-lg w-full p-6 relative">
+      <button onclick="closeModal('messageOutputModal')" aria-label="閉じる" class="absolute top-3 right-3 w-8 h-8 rounded-md border border-gray-200 text-gray-600 hover:bg-gray-100 flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+      <h3 id="messageModalTitle" class="text-base font-bold text-gray-900 mb-1">メッセージを作成しました</h3>
+      <p class="text-xs text-gray-500 mb-3">コピーしてXのDMやDiscordにそのまま貼り付けてお送りください。</p>
+      <textarea id="messageOutputTextarea" readonly rows="10" class="clean-input w-full rounded-md p-3 text-xs font-mono leading-relaxed bg-gray-50"></textarea>
+      <div class="flex justify-end gap-2 mt-4">
+        <button onclick="closeModal('messageOutputModal')" class="px-4 py-2 rounded-md border border-gray-300 text-xs text-gray-700 hover:bg-gray-50">閉じる</button>
+        <button onclick="copyGeneratedMessage()" class="px-4 py-2 rounded-md bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold">コピーする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spreadsheet Integration Modal -->
+  <div id="sheetModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'sheetModal')">
+    <div class="bg-white rounded-lg border border-gray-200 shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 relative">
+      <button onclick="closeModal('sheetModal')" aria-label="閉じる" class="absolute top-3 right-3 w-8 h-8 rounded-md border border-gray-200 text-gray-600 hover:bg-gray-100 flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <h3 class="text-lg font-bold text-gray-900">Googleスプレッドシート連携</h3>
+      <p class="text-xs text-gray-600 mt-1 mb-5 leading-relaxed">
+        シートにキャラ名（「フラバルー」「悪夢」「脱出マスター」など）を入力するだけで、内蔵JSON（サバイバー54名・ハンター36名）の公式アイコン・立ち絵URLが自動反映されます。
+      </p>
+
+      <div class="inline-flex rounded-md border border-gray-300 overflow-hidden text-xs mb-5">
+        <button onclick="switchSheetTab('connect')" id="sheetTabBtnConnect" class="px-3.5 py-1.5 font-semibold bg-gray-900 text-white">接続・読込</button>
+        <button onclick="switchSheetTab('export')" id="sheetTabBtnExport" class="px-3.5 py-1.5 font-medium bg-white text-gray-600 border-l border-gray-300">TSV書き出し</button>
+        <button onclick="switchSheetTab('gas')" id="sheetTabBtnGas" class="px-3.5 py-1.5 font-medium bg-white text-gray-600 border-l border-gray-300">GASコード</button>
+      </div>
+
+      <!-- Connect -->
+      <div id="sheetTabConnect" class="space-y-4">
+        <div class="p-4 rounded-md bg-gray-50 border border-gray-200 space-y-2">
+          <label class="block text-xs font-bold text-gray-800">方法A：GAS Webアプリ JSON URL（推奨）</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="gasEndpointInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="clean-input flex-1 rounded-md px-3 py-2 text-xs" />
+            <button onclick="loadFromGasUrl()" class="px-4 py-2 rounded-md bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold shrink-0">読み込み</button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-md bg-gray-50 border border-gray-200 space-y-2.5">
+          <p class="text-xs font-bold text-gray-800">方法B：公開CSV URL（個別シート）</p>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input id="csvMembersInput" type="url" placeholder="Members CSV URL" class="clean-input rounded-md px-3 py-1.5 text-xs" />
+            <input id="csvNewsInput" type="url" placeholder="News CSV URL" class="clean-input rounded-md px-3 py-1.5 text-xs" />
+            <input id="csvRecordsInput" type="url" placeholder="Records CSV URL" class="clean-input rounded-md px-3 py-1.5 text-xs" />
+            <input id="csvContentsInput" type="url" placeholder="Contents CSV URL" class="clean-input rounded-md px-3 py-1.5 text-xs" />
+            <input id="csvEventsInput" type="url" placeholder="Events CSV URL" class="clean-input rounded-md px-3 py-1.5 text-xs" />
+          </div>
+          <div class="flex justify-between pt-1">
+            <button onclick="resetToDefaultData()" class="px-3 py-1.5 rounded-md border border-gray-300 bg-white text-xs text-gray-700 hover:bg-gray-100">初期データに戻す</button>
+            <button onclick="loadFromCsvUrls()" class="px-4 py-1.5 rounded-md bg-gray-900 text-white text-xs font-semibold hover:bg-gray-800">CSV反映</button>
+          </div>
+        </div>
+
+        <p id="sheetSyncStatus" class="text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded-md p-3">
+          現在のデータソース：デフォルト内蔵データ
+        </p>
+      </div>
+
+      <!-- Export -->
+      <div id="sheetTabExport" class="hidden space-y-3">
+        <p class="text-xs text-gray-600">ボタンでTSVをコピーし、新規GoogleスプレッドシートのA1セルに貼り付けてください。badges列は <code class="bg-gray-100 px-1 rounded">キャラ名:ランク|キャラ名:ランク</code> 形式です。</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <button onclick="exportSheetTsv('members')" class="p-3 rounded-md border border-gray-200 bg-gray-50 hover:bg-gray-100 text-left font-semibold text-gray-800">Members TSVをコピー</button>
+          <button onclick="exportSheetTsv('news')" class="p-3 rounded-md border border-gray-200 bg-gray-50 hover:bg-gray-100 text-left font-semibold text-gray-800">News TSVをコピー</button>
+          <button onclick="exportSheetTsv('records')" class="p-3 rounded-md border border-gray-200 bg-gray-50 hover:bg-gray-100 text-left font-semibold text-gray-800">Records TSVをコピー</button>
+          <button onclick="exportSheetTsv('contents')" class="p-3 rounded-md border border-gray-200 bg-gray-50 hover:bg-gray-100 text-left font-semibold text-gray-800">Contents TSVをコピー</button>
+          <button onclick="exportSheetTsv('events')" class="p-3 rounded-md border border-gray-200 bg-gray-50 hover:bg-gray-100 text-left font-semibold text-gray-800">Events TSVをコピー</button>
+        </div>
+      </div>
+
+      <!-- GAS -->
+      <div id="sheetTabGas" class="hidden space-y-3">
+        <p class="text-xs text-gray-600">スプレッドシートの「拡張機能 → Apps Script」に貼り付けて「ウェブアプリ（全員がアクセス可）」でデプロイしてください。</p>
+        <textarea id="gasCodePreview" readonly rows="11" class="clean-input w-full rounded-md p-3 text-[11px] font-mono bg-gray-50"></textarea>
+        <div class="flex justify-end">
+          <button onclick="copyGasCode()" class="px-4 py-2 rounded-md bg-gray-900 text-white text-xs font-semibold">コードをコピー</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-md bg-gray-900 text-white text-xs font-medium shadow-lg flex items-center gap-2">
+      <i id="toastIcon" class="fa-solid fa-check text-gray-300"></i>
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT ==================== -->
+    <script>
+    /* =========================================================================
+     * 1. SPREADSHEET CONFIG (公開後にURLを入れれば自動取得)
+     * ========================================================================= */
+    const SPREADSHEET_CONFIG = {
+      gasWebAppUrl: '',
+      csvUrls: { members: '', news: '', records: '', contents: '', events: '' }
+    };
+
+    /* =========================================================================
+     * 2. COMPLETE CHARACTER DB (FROM USER JSON)
+     * survivors: 54キャラ / hunters: 36キャラ ((1)ファイルがハンター)
+     * ========================================================================= */
+    const BADGE_IMAGES = {
+      survivor: {
+        S: "https://patchwiki.biligame.com/images/dwrg/thumb/9/99/livxjh9tz91afbnw29yyqnltvvcra9j.png/60px-%E8%AE%A4%E7%9F%A5%E5%88%86_%E6%B1%82%E7%94%9F%E8%80%85S%EF%BC%88%E5%A4%A7%EF%BC%89_%E5%9B%BE%E6%A0%87.png",
+        A: "https://patchwiki.biligame.com/images/dwrg/thumb/b/b8/b1h1e4kttqopiebu1vpw5svreq1fs34.png/60px-%E8%AE%A4%E7%9F%A5%E5%88%86_%E6%B1%82%E7%94%9F%E8%80%85A%EF%BC%88%E5%A4%A7%EF%BC%89_%E5%9B%BE%E6%A0%87.png",
+        B: "https://patchwiki.biligame.com/images/dwrg/thumb/0/01/mfbhdp4zp1cfe42l78a7nkpkuuio1ux.png/60px-%E8%AE%A4%E7%9F%A5%E5%88%86_%E6%B1%82%E7%94%9F%E8%80%85B%EF%BC%88%E5%A4%A7%EF%BC%89_%E5%9B%BE%E6%A0%87.png",
+        C: "https://patchwiki.biligame.com/images/dwrg/thumb/5/55/9egpmk0rr67wulo8piur7kl8suvkfik.png/60px-%E8%AE%A4%E7%9F%A5%E5%88%86_%E6%B1%82%E7%94%9F%E8%80%85C%EF%BC%88%E5%A4%A7%EF%BC%89_%E5%9B%BE%E6%A0%87.png"
+      },
+      hunter: {
+        S: "https://patchwiki.biligame.com/images/dwrg/thumb/2/24/cddhn1hbtyuepyo722sqdamxj3nxhxl.png/60px-%E8%AE%A4%E7%9F%A5%E5%88%86_%E7%9B%91%E7%AE%A1%E8%80%85S%EF%BC%88%E5%A4%A7%EF%BC%89_%E5%9B%BE%E6%A0%87.png",
+        A: "https://patchwiki.biligame.com/images/dwrg/thumb/f/f0/1apbmm6hvjd0n8z81hxrmc5aro0qqkx.png/60px-%E8%AE%A4%E7%9F%A5%E5%88%86_%E7%9B%91%E7%AE%A1%E8%80%85A%EF%BC%88%E5%A4%A7%EF%BC%89_%E5%9B%BE%E6%A0%87.png",
+        B: "https://patchwiki.biligame.com/images/dwrg/thumb/b/bd/11yz78kt7ypexlakqtrsum3mdxny7ct.png/60px-%E8%AE%A4%E7%9F%A5%E5%88%86_%E7%9B%91%E7%AE%A1%E8%80%85B%EF%BC%88%E5%A4%A7%EF%BC%89_%E5%9B%BE%E6%A0%87.png",
+        C: "https://patchwiki.biligame.com/images/dwrg/thumb/0/07/rjrqraeprag2ern4s44sijd6nsqe6v2.png/60px-%E8%AE%A4%E7%9F%A5%E5%88%86_%E7%9B%91%E7%AE%A1%E8%80%85C%EF%BC%88%E5%A4%A7%EF%BC%89_%E5%9B%BE%E6%A0%87.png"
+      }
+    };
+
+    const CHARACTER_DB = {
+      survivors: [
+        { name: "庭師", iconUrl: "https://r.res.easebar.com/pic/20210618/ed0150f9-e1f7-4d3e-9428-c08b253a6316.png", standingUrl: "https://r.res.easebar.com/pic/20210618/7b4f65ed-b7d7-4b45-b9ec-49de402e6e51.png" },
+        { name: "弁護士", iconUrl: "https://r.res.easebar.com/pic/20210618/1270f6b8-18d5-4dc5-9351-89e5fa71ac35.png", standingUrl: "https://r.res.easebar.com/pic/20210723/df87f8a2-1538-4c57-b0cf-98d5cab0e315.png" },
+        { name: "医師", iconUrl: "https://r.res.easebar.com/pic/20210618/a3f1d900-e3cd-4e6b-a90b-eb43c9dd2028.png", standingUrl: "https://r.res.easebar.com/pic/20210618/2d4aa907-09b1-4940-aa2b-2977f26878f6.png" },
+        { name: "泥棒", iconUrl: "https://r.res.easebar.com/pic/20210618/ca2d83e8-5db7-48ff-b37a-93fc8892ec92.png", standingUrl: "https://r.res.easebar.com/pic/20210618/a7c08b9b-7411-4b05-98ff-6551803931a1.png" },
+        { name: "冒険家", iconUrl: "https://r.res.easebar.com/pic/20210618/4f9d0387-b76a-463e-9f65-b945f09411d1.png", standingUrl: "https://r.res.easebar.com/pic/20210618/0a577ae7-f6e5-4dc1-9a51-9cb86a197b26.png" },
+        { name: "オフェンス", iconUrl: "https://r.res.easebar.com/pic/20210618/df12466f-2a72-4993-ba4c-569cc18d25c5.png", standingUrl: "https://r.res.easebar.com/pic/20210618/be176549-4f39-4bd1-a14d-1ff5881e5b10.png" },
+        { name: "カウボーイ", iconUrl: "https://r.res.easebar.com/pic/20210618/abb961f5-df1f-4910-a84d-7aa862d29307.png", standingUrl: "https://r.res.easebar.com/pic/20210618/490b41b1-77b2-4a66-b07c-2f596f7d778e.png" },
+        { name: "マジシャン", iconUrl: "https://r.res.easebar.com/pic/20210618/14013394-0e57-4e05-9285-2941947ab130.png", standingUrl: "https://r.res.easebar.com/pic/20210618/85ddd63e-9c56-4b7b-a568-9b816adbdfa5.png" },
+        { name: "機械技師", iconUrl: "https://r.res.easebar.com/pic/20210618/b632b106-9927-47a2-b51c-8a71e7221d9f.png", standingUrl: "https://r.res.easebar.com/pic/20210618/fd6ffdd5-5c8a-4e38-b302-6fd4e9c58f7c.png" },
+        { name: "空軍", iconUrl: "https://r.res.easebar.com/pic/20210618/0e0f71f8-5a1b-470c-92ee-a6284b2f692c.png", standingUrl: "https://r.res.easebar.com/pic/20210618/1b5eb37b-4dc3-4ecc-898e-2144b8855085.png" },
+        { name: "幸運児", iconUrl: "https://r.res.easebar.com/pic/20210618/92d9dfcb-1469-440b-89d4-17058642f8b8.png", standingUrl: "https://r.res.easebar.com/pic/20210618/9a9a5746-c411-479c-bf84-200257499449.png" },
+        { name: "祭司", iconUrl: "https://r.res.easebar.com/pic/20210618/2b83d106-d8c5-4044-9fb7-a73da81ba88f.png", standingUrl: "https://r.res.easebar.com/pic/20210618/2f656637-923a-45f3-bc2c-bdbeaf2c16fd.png" },
+        { name: "調香師", iconUrl: "https://r.res.easebar.com/pic/20220805/80027721-84b3-4a4b-a37f-65c9544f638d.png", standingUrl: "https://r.res.easebar.com/pic/20220805/70c9a41c-880a-48ba-8fb4-fafa8627834e.png" },
+        { name: "心眼", iconUrl: "https://r.res.easebar.com/pic/20210618/3016ecc5-a511-475d-a71e-8673f4eb05d6.png", standingUrl: "https://r.res.easebar.com/pic/20210618/6cd48020-30eb-4e64-9b12-33a2293b12b6.png" },
+        { name: "傭兵", iconUrl: "https://r.res.easebar.com/pic/20210618/2044a9e1-bb83-42b1-bcae-2a936993ba4b.png", standingUrl: "https://r.res.easebar.com/pic/20210618/98f9801e-f7eb-41c6-87fd-13d821156fbf.png" },
+        { name: "踊り子", iconUrl: "https://r.res.easebar.com/pic/20210618/0917da74-16f3-4fd1-8587-34c6eb9bdc3b.png", standingUrl: "https://r.res.easebar.com/pic/20210723/abf58bfa-aea1-40b1-8da1-913ba664b654.png" },
+        { name: "占い師", iconUrl: "https://r.res.easebar.com/pic/20210618/441c7049-65c8-4bf9-983d-b9c768a0c6c7.png", standingUrl: "https://r.res.easebar.com/pic/20210618/cf983c96-2169-4516-86b5-639dace3030f.png" },
+        { name: "納棺師", iconUrl: "https://r.res.easebar.com/pic/20210618/2ea34c7b-5d0e-4adc-9594-4eee266db57d.png", standingUrl: "https://r.res.easebar.com/pic/20210618/84236314-151b-4862-a5a6-ed95ee654df4.png" },
+        { name: "探鉱者", iconUrl: "https://r.res.easebar.com/pic/20210618/588ef287-7357-4604-adcd-fe0487038dae.png", standingUrl: "https://r.res.easebar.com/pic/20210618/f49c5c8a-8b14-4fd5-9c07-fb9f14b2c28d.png" },
+        { name: "呪術師", iconUrl: "https://r.res.easebar.com/pic/20210618/38938c20-7008-4753-bc7b-fc18cc14d806.png", standingUrl: "https://r.res.easebar.com/pic/20210618/93d34181-b2f3-4aaa-ae6a-18879e0a2e24.png" },
+        { name: "野人", iconUrl: "https://r.res.easebar.com/pic/20210618/10ef9a42-b1d3-44db-a707-6598f4a7f55f.png", standingUrl: "https://r.res.easebar.com/pic/20210618/b55e5cb2-d1b3-4c9c-ac84-3b954172ea5d.png" },
+        { name: "バーメイド", iconUrl: "https://r.res.easebar.com/pic/20210618/454fd2c1-df90-4612-8cc4-da7643f3d9bd.png", standingUrl: "https://r.res.easebar.com/pic/20210618/829a0ed2-fcd5-407d-8c0a-58712ef96f3d.png" },
+        { name: "一等航海士", iconUrl: "https://r.res.easebar.com/pic/20210618/0e70772a-5324-4663-8fc4-fc0c597206f0.png", standingUrl: "https://r.res.easebar.com/pic/20210618/7b7886ea-5cf5-4908-bbd4-957a7f833e40.png" },
+        { name: "曲芸師", iconUrl: "https://r.res.easebar.com/pic/20210618/55e29549-3311-4b24-9676-a7e915e4c08e.png", standingUrl: "https://r.res.easebar.com/pic/20210618/45cb1f87-9c1a-48ba-b0a4-4ffa198f0555.png" },
+        { name: "ポストマン", iconUrl: "https://r.res.easebar.com/pic/20210618/5cf4fd28-241e-4754-a0df-0491a83cae01.png", standingUrl: "https://r.res.easebar.com/pic/20210618/89cda220-bf1d-48b1-8e11-e9be6b2d50fd.png" },
+        { name: "墓守", iconUrl: "https://r.res.easebar.com/pic/20210618/6960a563-ce7d-4e45-bc10-774b06fe180a.png", standingUrl: "https://r.res.easebar.com/pic/20210618/078902e9-f128-46b3-9f9e-f7e445aaa289.png" },
+        { name: "「囚人」", iconUrl: "https://r.res.easebar.com/pic/20210618/208f4b4c-03c6-4d12-ab00-c1fc1e13037f.png", standingUrl: "https://r.res.easebar.com/pic/20210618/3fb0da4d-04f3-4f37-bc8d-049825d51483.png" },
+        { name: "昆虫学者", iconUrl: "https://r.res.easebar.com/pic/20210618/741cab16-7a25-4c1d-8e5c-9f7f4d296189.png", standingUrl: "https://r.res.easebar.com/pic/20210618/19e4ef49-5545-49a5-aec0-88072851232c.png" },
+        { name: "画家", iconUrl: "https://r.res.easebar.com/pic/20210618/926f8543-5a3d-46a9-8d7f-71c19132fcf1.png", standingUrl: "https://r.res.easebar.com/pic/20210618/7ee114a7-1e6a-43c5-9be0-fe66c8bdf582.png" },
+        { name: "バッツマン", iconUrl: "https://r.res.easebar.com/pic/20210618/14f5e23b-28c5-4800-9e54-ec2bb5331f4c.png", standingUrl: "https://r.res.easebar.com/pic/20210618/4b155f03-497b-4625-86b8-485306dd90f3.png" },
+        { name: "玩具職人", iconUrl: "https://r.res.easebar.com/pic/20210618/13cb7a1c-3ed8-47c2-9c9c-386073c539fb.png", standingUrl: "https://r.res.easebar.com/pic/20210618/550317d5-5f44-4100-8a0f-32594f39a523.png" },
+        { name: "患者", iconUrl: "https://r.res.easebar.com/pic/20211012/493b5733-1feb-44e2-a62e-98d052079908.png", standingUrl: "https://r.res.easebar.com/pic/20211012/fc4d84e5-91ca-4451-8976-4ec08e735506.png" },
+        { name: "「心理学者」", iconUrl: "https://r.res.easebar.com/pic/20211012/47e56f50-baf6-4478-b751-78609377cc66.png", standingUrl: "https://r.res.easebar.com/pic/20211012/e7d1a3cd-f1bc-4e30-b51d-edb43016a04e.png" },
+        { name: "小説家", iconUrl: "https://r.res.easebar.com/pic/20211227/e427402f-118e-4257-9c73-cdd4d93d5989.png", standingUrl: "https://r.res.easebar.com/pic/20211227/b99b93b3-4e12-4443-ae5e-d14452058330.png" },
+        { name: "「少女」", iconUrl: "https://r.res.easebar.com/pic/20211227/e6a7caf5-e788-4c83-818e-9f40c98580b1.png", standingUrl: "https://r.res.easebar.com/pic/20211227/7ad7b6e7-903a-4a35-a938-1cf22dd90da9.png" },
+        { name: "泣きピエロ", iconUrl: "https://r.res.easebar.com/pic/20220805/d887703e-6061-4142-aa54-cafac7f4758d.png", standingUrl: "https://r.res.easebar.com/pic/20220805/cdd4cc38-a21d-4c86-9103-9a43343397b1.png" },
+        { name: "教授", iconUrl: "https://r.res.easebar.com/pic/20220805/ee787a6d-adfb-4725-af34-ff26dfd52cd5.png", standingUrl: "https://r.res.easebar.com/pic/20220805/eab572d7-55b3-48ea-be48-cfcc35585b4e.png" },
+        { name: "骨董商", iconUrl: "https://r.res.easebar.com/pic/20220805/70033254-d887-43a7-b16d-7823e5a2f9ee.png", standingUrl: "https://r.res.easebar.com/pic/20220805/07b878bc-362e-496a-874c-478cfa569185.png" },
+        { name: "作曲家", iconUrl: "https://r.res.easebar.com/pic/20221201/34f5b368-d736-412d-af52-8c3fa3499390.png", standingUrl: "https://r.res.easebar.com/pic/20221201/4275bd72-cc3d-4c92-a8e1-f2325408cecb.png" },
+        { name: "記者", iconUrl: "https://r.res.easebar.com/pic/20230621/cf00966b-446e-4c63-8da6-62fea26d1e59.png", standingUrl: "https://r.res.easebar.com/pic/20230621/b53fd47d-9035-451b-abf4-3f18f2219509.png" },
+        { name: "航空エンジニア", iconUrl: "https://r.res.easebar.com/pic/20230719/294a1bec-a8d3-4f87-99a6-bb27f5ff0989.png", standingUrl: "https://r.res.easebar.com/pic/20230719/8e08e456-ec7e-45e0-b6b9-b946955a67ee.png" },
+        { name: "応援団", iconUrl: "https://r.res.easebar.com/pic/20230830/1ef2acaf-bf0b-4a9d-9fa5-93c56f304041.png", standingUrl: "https://r.res.easebar.com/pic/20230830/696fa772-2e9f-4da9-86b8-5b91f71f251e.png" },
+        { name: "人形師", iconUrl: "https://r.res.easebar.com/pic/20240118/db8e6091-86fd-4515-a02e-697e873069e8.png", standingUrl: "https://r.res.easebar.com/pic/20240118/3eb38341-0230-44e7-ba61-1ddf806301c7.png" },
+        { name: "火災調査員", iconUrl: "https://r.res.easebar.com/pic/20240410/930c0b1b-4d72-493c-881d-d322882ba5fa.png", standingUrl: "https://r.res.easebar.com/pic/20240410/a9e046c8-94ed-4127-8f99-7d02ed4359a4.png" },
+        { name: "「レディ・ファウロ」", iconUrl: "https://r.res.easebar.com/pic/20240603/4565ba16-bd59-4d8e-99e9-90a7fbc351c5.png", standingUrl: "https://r.res.easebar.com/pic/20240603/67c04131-1e41-4339-b649-e1fa792a55ff.png" },
+        { name: "「騎士」", iconUrl: "https://r.res.easebar.com/pic/20241017/ac50d4b2-c54f-4d8d-baae-442a2442417b.png", standingUrl: "https://r.res.easebar.com/pic/20241017/2fec71f7-6b18-4a0d-9dd2-e2e729fa365a.png" },
+        { name: "気象学者", iconUrl: "https://r.res.easebar.com/pic/20250114/2ce23333-a69a-423d-bedf-932da3e6c5f6.png", standingUrl: "https://r.res.easebar.com/pic/20250114/7be88159-0269-46ff-8147-6d13efab0181.png" },
+        { name: "弓使い", iconUrl: "https://r.res.easebar.com/pic/20250217/fdfb89ca-ffa1-4945-b5a8-c523433a243e.png", standingUrl: "https://r.res.easebar.com/pic/20250217/7824aea6-b429-4657-8e65-8ff51cf34b88.png" },
+        { name: "「脱出マスター」", iconUrl: "https://r.res.easebar.com/pic/20250522/b7c5a3b3-6a0d-4b93-bf4a-e9a880cc318f.png", standingUrl: "https://r.res.easebar.com/pic/20250522/b2956031-fdc1-43c1-b8f0-6bec39dcbfa9.png" },
+        { name: "幻灯師", iconUrl: "https://r.res.easebar.com/pic/20250922/ec7ba79a-7d33-4970-9667-1cf13771931f.png", standingUrl: "https://r.res.easebar.com/pic/20250922/1b6110a4-817b-464d-a478-5b578546dd41.png" },
+        { name: "闘牛士", iconUrl: "https://r.res.easebar.com/pic/20260123/90c5e223-d8d3-42b2-8a20-c95a2a431804.png", standingUrl: "https://r.res.easebar.com/pic/20260123/c717411e-0db5-41f2-86b2-87639f1665b9.png" },
+        { name: "マイムアーティスト", iconUrl: "https://r.res.easebar.com/pic/20260605/b2f56ce0-cfe5-45b6-9802-02e2c8ec3fef.png", standingUrl: "https://r.res.easebar.com/pic/20260605/5e920d13-fcdb-4797-b6d2-1b21ca516025.png" },
+        { name: "「神童」", iconUrl: "https://r.res.easebar.com/pic/20260921/32c58cef-729d-4e64-b53b-b3c98b794410.png", standingUrl: "https://r.res.easebar.com/pic/20260921/b1404649-ca7b-4ba1-932e-cbe1b5ab07c3.png" },
+        { name: "出版編集者", iconUrl: "https://r.res.easebar.com/pic/20261130/31712b53-7015-4249-8f46-3802f2f9f60e.png", standingUrl: "https://r.res.easebar.com/pic/20261130/fc926915-5b38-4d2f-b22c-70eca9f19880.png" }
+      ],
+      hunters: [
+        { name: "復讐者", iconUrl: "https://r.res.easebar.com/pic/20210618/3d0ad699-d7d1-4435-b748-767de0e163ab.png", standingUrl: "https://r.res.easebar.com/pic/20210618/9e174abf-6418-456b-affc-e96f4764c03d.png" },
+        { name: "道化師", iconUrl: "https://r.res.easebar.com/pic/20210618/af80f4b6-ff5d-4d96-a4e5-b2d0bffe583e.png", standingUrl: "https://r.res.easebar.com/pic/20250410/517c4583-343f-4358-9e51-275e50fddbb0.png" },
+        { name: "リッパー", iconUrl: "https://r.res.easebar.com/pic/20210618/5497873e-1110-4db2-9c78-6eed7ebe317a.png", standingUrl: "https://r.res.easebar.com/pic/20210618/b85cb139-6454-45bf-a689-7941be99aa81.png" },
+        { name: "断罪狩人", iconUrl: "https://r.res.easebar.com/pic/20210722/13828e4f-59b4-4f8b-9301-ccbd0972e1f3.png", standingUrl: "https://r.res.easebar.com/pic/20210723/a4130a17-2c34-4525-8303-c11677949b4d.png" },
+        { name: "黄衣の王", iconUrl: "https://r.res.easebar.com/pic/20210618/5e1b1cfb-f700-4955-82ee-5360b62cff37.png", standingUrl: "https://r.res.easebar.com/pic/20210618/f84e9170-4d58-4632-af59-682e4908c753.png" },
+        { name: "芸者", iconUrl: "https://r.res.easebar.com/pic/20210618/d4955168-3a5b-4255-8db3-49684838f40b.png", standingUrl: "https://r.res.easebar.com/pic/20210618/7fac557f-08ea-4538-b850-35a3b0b47caf.png" },
+        { name: "結魂者", iconUrl: "https://r.res.easebar.com/pic/20210618/6f01b221-db26-4e5b-8358-091e117b02c7.png", standingUrl: "https://r.res.easebar.com/pic/20210618/14f517b5-13d8-4779-bf0a-8507e4295ec6.png" },
+        { name: "白黒無常", iconUrl: "https://r.res.easebar.com/pic/20210618/2213f5c6-95dc-4a95-9e81-25c3953456d8.png", standingUrl: "https://r.res.easebar.com/pic/20210618/7ceb06aa-f5f2-44b0-8009-ffb4630f3365.png" },
+        { name: "写真家", iconUrl: "https://r.res.easebar.com/pic/20210618/9094b776-8560-43ac-ab70-8403d9529ac1.png", standingUrl: "https://r.res.easebar.com/pic/20210618/6b704088-7782-4d65-ab57-0bc62b52ed49.png" },
+        { name: "狂眼", iconUrl: "https://r.res.easebar.com/pic/20210618/3ef0468e-e39f-4396-808b-0b5b55be3218.png", standingUrl: "https://r.res.easebar.com/pic/20210618/4c56367f-8e34-43a0-9012-19279a238836.png" },
+        { name: "夢の魔女", iconUrl: "https://r.res.easebar.com/pic/20210618/abb970f8-e246-41f7-a60b-ee43b540f176.png", standingUrl: "https://r.res.easebar.com/pic/20210618/bc8fd0f2-c0b4-4f95-ab5a-9a62f59d7f2b.png" },
+        { name: "魔トカゲ", iconUrl: "https://r.res.easebar.com/pic/20210618/2a3f91d5-d8b3-48f8-b33f-53e3fb9d4f6a.png", standingUrl: "https://r.res.easebar.com/pic/20210618/ae84cea7-967d-4527-8fc2-4456f4bbb1d7.png" },
+        { name: "泣き虫", iconUrl: "https://r.res.easebar.com/pic/20210618/e1f886dd-353a-4390-a98e-0d46acc43503.png", standingUrl: "https://r.res.easebar.com/pic/20210618/9d78654e-bde2-4f0d-a7ad-ffe7fee0399b.png" },
+        { name: "血の女王", iconUrl: "https://r.res.easebar.com/pic/20210618/81ebbfc4-8d89-4e97-a536-58ab709f475d.png", standingUrl: "https://r.res.easebar.com/pic/20210618/9e609a3c-2f3e-4ec1-88c2-89e233b28379.png" },
+        { name: "ガードNo.26", iconUrl: "https://r.res.easebar.com/pic/20210618/2fb9acc0-8c03-4ce4-88ff-72b6f9db1c02.png", standingUrl: "https://r.res.easebar.com/pic/20210618/56e4e90e-c415-48a7-aacd-9aab4f93c8ec.png" },
+        { name: "「使徒」", iconUrl: "https://r.res.easebar.com/pic/20210618/a3e00872-8c52-4de9-83c9-a24e4f434e39.png", standingUrl: "https://r.res.easebar.com/pic/20210618/51dae5f3-68dc-4394-82f7-b926627d6a6e.png" },
+        { name: "ヴァイオリニスト", iconUrl: "https://r.res.easebar.com/pic/20210618/654154a2-7daf-46e6-9454-8b32deb1cbb5.png", standingUrl: "https://r.res.easebar.com/pic/20210618/23c9bbdf-cf90-4076-bae4-db8d0f8093bc.png" },
+        { name: "彫刻師", iconUrl: "https://r.res.easebar.com/pic/20210618/55f167cc-691d-44c3-8fc7-f0371481ca32.png", standingUrl: "https://r.res.easebar.com/pic/20210618/bb888c31-a098-48e3-9cf1-0e2713d210ca.png" },
+        { name: "「アンデッド」", iconUrl: "https://r.res.easebar.com/pic/20210618/db3890b1-4fbe-4661-8936-8e67a4d901c9.png", standingUrl: "https://r.res.easebar.com/pic/20210618/95fc10b6-08fe-41e0-b761-42b1f03d5fc2.png" },
+        { name: "破輪", iconUrl: "https://r.res.easebar.com/pic/20210618/3f716772-20ab-4e07-a4e3-99170b4d839d.png", standingUrl: "https://r.res.easebar.com/pic/20210618/70b706d9-755d-48fd-847d-13d41440a105.png" },
+        { name: "漁師", iconUrl: "https://r.res.easebar.com/pic/20210623/2b556fb2-0e81-4156-a459-c90420a8c006.png", standingUrl: "https://r.res.easebar.com/pic/20210623/25d09930-2044-43df-9e49-260b6df3bba8.png" },
+        { name: "蝋人形師", iconUrl: "https://r.res.easebar.com/pic/20211012/34c8ba29-4b43-4318-8ff8-aa2e92b3e980.png", standingUrl: "https://r.res.easebar.com/pic/20211012/0bd80ce2-9137-48e1-a21d-f0de2e8d979b.png" },
+        { name: "「悪夢」", iconUrl: "https://r.res.easebar.com/pic/20211227/06838cc9-6897-4411-a2bb-d257fdb31f87.png", standingUrl: "https://r.res.easebar.com/pic/20211227/fcaf0eee-f4c2-475b-ab6e-119f46b361a3.png" },
+        { name: "書記官", iconUrl: "https://r.res.easebar.com/pic/20220805/d119dc32-2c94-46e7-b58f-27eca9d141d2.png", standingUrl: "https://r.res.easebar.com/pic/20220805/8bdb9167-18c8-435b-a46e-716889dec30c.png" },
+        { name: "隠者", iconUrl: "https://r.res.easebar.com/pic/20220815/7fdb7a3b-70e4-4a5b-b5e6-1ba6ea5f16d7.png", standingUrl: "https://r.res.easebar.com/pic/20220815/169ce648-223e-476f-bac1-a9ff68204afa.png" },
+        { name: "夜の番人", iconUrl: "https://r.res.easebar.com/pic/20230621/da78f6cb-0842-4a23-9073-cb568766fad4.png", standingUrl: "https://r.res.easebar.com/pic/20230621/918e741a-3fd3-444d-be9c-ae91a70fe7f1.png" },
+        { name: "オペラ歌手", iconUrl: "https://r.res.easebar.com/pic/20230621/439a25b4-61b2-4d58-a1df-e7ad0c39838b.png", standingUrl: "https://r.res.easebar.com/pic/20230621/e914110a-23fe-4315-80c6-7b83c7066ed2.png" },
+        { name: "「フールズ・ゴールド」", iconUrl: "https://r.res.easebar.com/pic/20231016/04355008-7b72-4985-88ea-d00ffed29959.png", standingUrl: "https://r.res.easebar.com/pic/20231016/d3f2fa2c-b730-413f-9aeb-3896e29c8806.png" },
+        { name: "時空の影", iconUrl: "https://r.res.easebar.com/pic/20240301/60f7d024-e2bf-4693-b566-178c93400e1a.png", standingUrl: "https://r.res.easebar.com/pic/20250529/fd5b1d76-3867-444e-b94d-5829c677e01b.png" },
+        { name: "「足萎えの羊」", iconUrl: "https://r.res.easebar.com/pic/20240806/ecae5d21-7b21-4cdd-b2f0-68f0ba5ea51d.png", standingUrl: "https://r.res.easebar.com/pic/20240806/ae5dd595-4fba-4e53-abaa-68eff75e4122.png" },
+        { name: "「フラバルー」", iconUrl: "https://r.res.easebar.com/pic/20241203/128aed4f-265e-41a2-b1d4-836569a45a12.png", standingUrl: "https://r.res.easebar.com/pic/20241203/948b9aed-446a-42e7-a296-573c18d3a6c3.png" },
+        { name: "雑貨商", iconUrl: "https://r.res.easebar.com/pic/20250408/dd6fc95f-b8d6-4227-a66a-0064d950fe8c.png", standingUrl: "https://r.res.easebar.com/pic/20250408/143c1757-f77b-40bd-927c-3de2f0a570b3.png" },
+        { name: "「ビリヤードプレイヤー」", iconUrl: "https://r.res.easebar.com/pic/20250813/d98337fb-43c9-486e-b0c1-c84377966432.png", standingUrl: "https://r.res.easebar.com/pic/20250813/80b3b224-faee-48c5-8d6c-08c071655ae2.png" },
+        { name: "「女王蜂」", iconUrl: "https://r.res.easebar.com/pic/20251111/32a36239-8f28-44ae-9071-cf9bd816a5d0.png", standingUrl: "https://r.res.easebar.com/pic/20251111/0a62a437-c8f8-4dbf-9d19-e66412b503fa.png" },
+        { name: "「歯医者」", iconUrl: "https://r.res.easebar.com/pic/20260518/6915da4e-28c3-4c1b-8329-b81bd4d37aea.png", standingUrl: "https://r.res.easebar.com/pic/20260518/c8648891-c880-4625-ba4c-3b494aaa27d9.png" },
+        { name: "「心の獣」", iconUrl: "https://r.res.easebar.com/pic/20260921/79f3ec0a-a8d7-454a-a45a-985939e66eb0.png", standingUrl: "https://r.res.easebar.com/pic/20260921/d4a340d5-d1bb-40de-9cf2-4bdfdf41bbfc.png" }
+      ]
+    };
+
+    function normalizeCharName(str) {
+      return String(str || '').replace(/[「」『』\s　]/g, '').toLowerCase();
+    }
+
+    function resolveCharacter(name, preferredFaction = null) {
+      const target = normalizeCharName(name);
+      if (!target) return null;
+
+      const lists = preferredFaction === 'hunter'
+        ? [{ arr: CHARACTER_DB.hunters, faction: 'hunter' }, { arr: CHARACTER_DB.survivors, faction: 'survivor' }]
+        : preferredFaction === 'survivor'
+          ? [{ arr: CHARACTER_DB.survivors, faction: 'survivor' }, { arr: CHARACTER_DB.hunters, faction: 'hunter' }]
+          : [{ arr: CHARACTER_DB.hunters, faction: 'hunter' }, { arr: CHARACTER_DB.survivors, faction: 'survivor' }];
+
+      for (const { arr, faction } of lists) {
+        const found = arr.find(c => normalizeCharName(c.name) === target);
+        if (found) return { ...found, faction };
+      }
+      return {
+        name,
+        faction: preferredFaction || 'unknown',
+        iconUrl: `https://placehold.co/96x96/f3f4f6/374151?text=${encodeURIComponent(String(name).slice(0, 2))}`,
+        standingUrl: `https://placehold.co/320x480/17202c/e5e7eb?text=${encodeURIComponent(name)}`
+      };
+    }
+
+    function getFactionByCharName(charName) {
+      const target = normalizeCharName(charName);
+      if (CHARACTER_DB.hunters.find(c => normalizeCharName(c.name) === target)) return 'hunter';
+      if (CHARACTER_DB.survivors.find(c => normalizeCharName(c.name) === target)) return 'survivor';
+      return 'hunter';
+    }
+
+    /* =========================================================================
+     * 3. DEFAULT DATA (reLove 創設メンバー4名・全8ページ内容)
+     * ========================================================================= */
+    const DEFAULT_DATA = {
+      team: {
+        name: 'reLove',
+        subName: 'reくん大好き戦隊',
+        established: '2026年11月',
+        server: 'アジアサーバー（日本）',
+        maxMembers: 7,
+        concept: '「reLove（reくん大好き戦隊）」は、オープンチャット「第五人格ハンター組」から出発したリーダーreを中心に結成した第五人格の戦隊です。ハンターだけでなく、サバイバーもプレイしており、14カスタムや1on1を通じて互いに成長しています。チームの全員が仲良く楽しめる戦隊を目指しています。',
+        sns: {
+          x: { label: '@reLove_idv（仮）', note: '告知・連絡窓口（準備中）' },
+          youtube: { label: 'reLove 公式チャンネル（仮）', note: '配信・アーカイブ・切り抜き予定' },
+          discord: { label: 'reLove Server（招待制）', note: 'メンバー連絡・VC・カスタム用' }
+        }
+      },
+      members: [
+        {
+          id: 're',
+          name: 're',
+          role: 'リーダー',
+          isLeader: true,
+          faction: 'ハンター・サバイバー',
+          hunterChar: 'フラバルー',
+          survivorChar: '弓使い',
+          badges: [{ char: 'フラバルー', tier: 'S' }],
+          comment: 'reLoveのリーダー。フラバルーSバッジを保持し、サバイバーは粘着とサブ救助を担当している。ハンターでもサバイバーでもタチマワリ？ナニソレオイシイノ？と言わんばかりのスキル精度でゴリ押す姿は、普段の可愛い姿からは想像できない。',
+          youtube: 'https://www.youtube.com/@re_IdentityV',
+          x: 'https://x.com/re_12891',
+          discord: ''
+        },
+        {
+          id: 'zaku',
+          name: 'ざく',
+          role: '副リーダー',
+          isLeader: true,
+          faction: 'ハンター・サバイバー',
+          hunterChar: 'ガードNo.26',
+          survivorChar: '墓守',
+          badges: [
+            { char: 'ガードNo.26', tier: 'A' },
+            { char: 'オペラ歌手', tier: 'B' },
+            { char: '納棺師', tier: 'A' },
+            { char: '墓守', tier: 'C' }
+          ],
+          comment: 'reLoveのサブリーダー。ボンボンAバッチを保持し、サバイバーは救助職・チェイス職どちらもできる。特に安定した救助に定評があり、チームでは主にメイン救助職を担当している。また、チームのIGLでもある。救助職でたまにド即死をかまし、メンバーに迷惑をかけることも。',
+          youtube: '',
+          x: 'https://x.com/fault0906',
+          discord: ''
+        },
+        {
+          id: 'sakana',
+          name: 'さかな',
+          role: 'メンバー',
+          isLeader: false,
+          faction: 'ハンター・サバイバー',
+          hunterChar: '悪夢',
+          survivorChar: '脱出マスター',
+          badges: [{ char: '悪夢', tier: 'C' }],
+          comment: '悪夢Cバッジ所持。サバイバーは墓守や脱出マスター、気象学者などの救助キャラを使用しているが、救助狩り率が高く、立ち回りで戦犯が多いのでばっかーなと馬鹿にされることも。ただ、悪夢の判定理解度が高く、チェイスの練度は高い。これからの成長に期待。',
+          youtube: '',
+          x: 'https://x.com/SaKaNaMMr',
+          discord: ''
+        },
+        {
+          id: 'dokoikunen',
+          name: 'どこいくねん',
+          role: 'メンバー',
+          isLeader: false,
+          faction: 'ハンター・サバイバー',
+          hunterChar: '芸者',
+          survivorChar: 'マジシャン',
+          badges: [{ char: '芸者', tier: 'B' }],
+          comment: 'みーちゃんという愛称で呼ばれている。芸者Bバッジ保持。サバイバーではマジシャンを使いこなし、ハンターを翻弄する。救助質はそこそこ安定しているが、やや知識不足もある。聞いたことを素直に学んで活かすのが上手で、チームのムードメーカーでもある。',
+          youtube: '',
+          x: 'https://x.com/dokoikunndai',
+          discord: ''
+        }
+      ],
+      events: [
+        { date: '2027-02', type: '内イベント', title: '戦隊内ランダムキャラ縛りカスタム', desc: 'メンバーでの独自企画カスタム予定。', status: '企画中', isSample: true }
+      ],
+      news: [
+        {
+          id: 'n1', date: '2027-01-01', category: 'お知らせ',
+          title: 'reLove（reくん大好き戦隊）公式サイトを開設しました',
+          excerpt: 'メンバー紹介や実績、お問い合わせ窓口をまとめたホームページを公開しました。',
+          body: '2026年11月に結成した第五人格戦隊「reLove（reくん大好き戦隊）」の公式ホームページを開設しました。\n\n今後は活動状況やバッジ更新、戦績、動画情報などを随時反映していく予定です。各種SNSアカウントも順次整備していきます。',
+          isNew: true, isSample: false
+        },
+        {
+          id: 'n2', date: '2026-12-20', category: '活動報告',
+          title: '創設メンバー4名の保有認知バッジ集計（計7個）',
+          excerpt: 're：フラバルーS、ざく：26A / オペラB / 納棺師A / 墓守C、さかな：悪夢C、どこいくねん：芸者B',
+          body: '創設メンバー4名合計で7個の認知バッジを保持しています。\n\n・re：フラバルー S\n・ざく：ガードNo.26 A / オペラ歌手 B / 納棺師 A / 墓守 C\n・さかな：悪夢 C\n・どこいくねん：芸者 B\n\n引き続き上位維持・更新を目指して活動していきます。',
+          isNew: true, isSample: false
+        },
+        {
+          id: 'n4', date: '2026-11-15', category: '加入・脱退',
+          title: '創設メンバー4名にて「reLove」結成・活動開始',
+          excerpt: 're、ざく、さかな、どこいくねんの4名でスタートしました。',
+          body: '2026年11月、リーダーre、副リーダーざく、メンバーさかな・どこいくねんの4名で第五人格戦隊「reLove（reくん大好き戦隊）」を結成しました。',
+          isNew: false, isSample: false
+        },
+        {
+          id: 'n5', date: '2026-11-28', category: '大会告知',
+          title: '【記入例】コミュニティ大会 出場告知',
+          excerpt: '大会告知はこのカテゴリに表示されます。',
+          body: '大会名・日程・配信URLなどの告知情報を掲載するスペースです。',
+          isNew: false, isSample: true
+        }
+      ],
+      records: [
+        { year: '2026', date: '2026-11-15', category: '獲得実績', title: '戦隊「reLove」設立・保有バッジ集計', opponent: '—', format: '認知ランキング', result: 'S1 / A2 / B2 / C2', isWin: null, detail: '設立時点でハンター・サバイバー合計7個の認知バッジを保持。', isSample: false },
+        { year: '2026', date: '2026-12-06', category: '対抗戦', title: '【例】フレンドリー交流戦 第1戦', opponent: 'vs サンプル戦隊A', format: 'BO3', result: 'WIN (2-1)', isWin: true, detail: '前半後半入れ替え制での交流戦（表示確認用サンプル）。', isSample: true },
+        { year: '2026', date: '2026-12-19', category: '戦隊内イベント', title: '【例】年末戦隊内カスタム企画', opponent: '戦隊内', format: 'カスタム', result: '開催済', isWin: null, detail: 'メンバー同士で楽しむ独自ルールカスタム（サンプル）。', isSample: true },
+        { year: '2027', date: '2027-01-10', category: '大会出場', title: '【例】ウィンターコミュニティ杯', opponent: '出場予定', format: 'BO3', result: '準備中', isWin: null, detail: '開催・出場後に随時更新予定です。', isSample: true }
+      ],
+      contents: [
+        { id: 'c1', date: '2027-01-01', category: '公式YouTube', title: '【準備中】reLove 戦隊紹介動画', member: 'reLove 全員', duration: '05:00', mainChar: 'フラバルー', youtubeId: '', desc: '4名の紹介と今後の目標をまとめた動画枠。', isSample: true },
+        { id: 'c2', date: '2026-12-22', category: 'ハイライト・切り抜き', title: '【予定】フラバルーSバッジ 立ち回り集', member: 're', duration: '03:42', mainChar: 'フラバルー', youtubeId: '', desc: '好プレー切り抜き予定枠。', isSample: true },
+        { id: 'c3', date: '2026-12-18', category: 'メンバー配信', title: '【予定】ガードNo.26 / 納棺師 夜ランク配信', member: 'ざく', duration: '02:15:00', mainChar: 'ガードNo.26', youtubeId: '', desc: '夜ランク時間帯の配信アーカイブ予定。', isSample: true },
+        { id: 'c4', date: '2026-12-12', category: 'ハイライト・切り抜き', title: '【予定】脱出マスター 連携・救助集', member: 'さかな', duration: '04:18', mainChar: '脱出マスター', youtubeId: '', desc: '連携シーンまとめ予定枠。', isSample: true },
+        { id: 'c5', date: '2026-12-08', category: '大会動画', title: '【予定】芸者Bバッジ 対抗戦アーカイブ', member: 'どこいくねん', duration: '14:25', mainChar: '芸者', youtubeId: '', desc: '対抗戦アーカイブ予定枠。', isSample: true },
+        { id: 'c6', date: '2026-12-01', category: '戦隊企画', title: '【予定】戦隊内カスタム企画動画', member: 're / どこいくねん', duration: '18:06', mainChar: '弓使い', youtubeId: '', desc: '独自ルールカスタム企画予定枠。', isSample: true }
+      ],
+      recruit: {
+        statusText: '現在募集停止中',
+        isOpen: false,
+        roles: [
+          { title: 'サバイバー枠', priority: '停止中', desc: '夜ランクやカスタムに一緒に参加できる方。' },
+          { title: 'ハンター枠（サブ・交代）', priority: '停止中', desc: '幅広く使える方歓迎。' },
+          { title: '二刀流プレイヤー', priority: '停止中', desc: 'ハンター・サバイバー両方を楽しむ仲間。' },
+          { title: '裏方・編集・マネージャー', priority: '停止中', desc: '日程調整や切り抜き編集、ロゴ制作など。' }
+        ],
+        requirements: [
+          'マナーを守り、味方へのリスペクトを持てる方',
+          '戦隊の雰囲気を一緒に楽しめる方',
+          'カスタムやランク戦に参加しやすい方',
+          'Discordでの連絡・VC（聞き専は応相談）が可能な方',
+          '段位・バッジは相談の上決定（人柄重視）'
+        ]
+      }
+    };
+
+    /* =========================================================================
+     * 4. STATE
+     * ========================================================================= */
+    let DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let currentDataSource = 'デフォルト内蔵データ';
+    let currentPage = 'top';
+    let recordCategoryFilter = 'all';
+    let recordYearFilter = 'all';
+    let newsCategoryFilter = 'all';
+    let contentsCategoryFilter = 'all';
+
+    /* =========================================================================
+     * 5. UTILITIES
+     * ========================================================================= */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function computeBadgeCounts() {
+      const counts = { S: 0, A: 0, B: 0, C: 0 };
+      DATA.members.forEach(m => {
+        (m.badges || []).forEach(b => {
+          const t = String(b.tier || '').toUpperCase();
+          if (counts.hasOwnProperty(t)) counts[t]++;
+        });
+      });
+      return counts;
+    }
+
+    function getBadgeChipClass(tier) {
+      const t = String(tier || '').toUpperCase();
+      if (t === 'S') return 'badge-chip-S';
+      if (t === 'A') return 'badge-chip-A';
+      if (t === 'B') return 'badge-chip-B';
+      return 'badge-chip-C';
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = text;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyTextWithToast(text, msg = 'コピーしました') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg);
+      } catch (err) {
+        console.error('Copy error:', err);
+        showToast('コピーに失敗しました');
+      }
+    }
+
+    /* =========================================================================
+     * 6. NAVIGATION & MODALS
+     * ========================================================================= */
+    function navigateTo(pageId, closeMobile = false) {
+      const valid = ['top', 'about', 'members'];
+      if (!valid.includes(pageId)) pageId = 'top';
+      currentPage = pageId;
+
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === pageId);
+      });
+      document.querySelectorAll('[data-nav-mobile]').forEach(btn => {
+        btn.classList.toggle('bg-gray-100', btn.dataset.navMobile === pageId);
+      });
+
+      if (closeMobile) {
+        document.getElementById('mobileMenu').classList.add('hidden');
+        document.getElementById('mobileMenuIcon').className = 'fa-solid fa-bars text-sm';
+      }
+
+      if (window.location.hash !== `#${pageId}`) {
+        history.replaceState(null, '', `#${pageId}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // display:none から切り替わった直後に立ち絵の位置を実測サイズで再計算する
+      requestAnimationFrame(() => layoutAllStandingImages());
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      const hidden = menu.classList.toggle('hidden');
+      icon.className = hidden ? 'fa-solid fa-bars text-sm' : 'fa-solid fa-xmark text-sm';
+    }
+
+    function openModal(id) {
+      document.getElementById(id)?.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    /* =========================================================================
+     * 6.5. STANDING-ART AUTO CENTERING ENGINE
+     * 透過余白を自動解析してキャラクター本体の顔・胴体を枠中央に配置し、
+     * CORS制限時は元画像の縦横比から左寄り位置を補正して見切れを防ぎます。
+     * ========================================================================= */
+    // 特定キャラだけ手動で微調整したい場合に使うオーバーライド（focusX: 0〜1）
+    const STANDING_MANUAL_OVERRIDES = {
+      // 例: 'フラバルー': { focusX: 0.25, scaleBoost: 1.0 }
+    };
+    const standingBoundsCache = new Map();
+
+    function extractStandingBounds(img) {
+      const url = img.dataset.standingSrc || img.currentSrc || img.src;
+      if (!url || url.includes('placehold.co') || img.dataset.corsRetried === '1') {
+        return null;
+      }
+      if (standingBoundsCache.has(url)) {
+        return standingBoundsCache.get(url);
+      }
+
+      try {
+        const natW = img.naturalWidth;
+        const natH = img.naturalHeight;
+        if (!natW || !natH) return null;
+
+        // 高速スキャンのため最大辺256pxに縮小してアルファ値を解析
+        const maxSide = 256;
+        const ratio = Math.min(1, maxSide / Math.max(natW, natH));
+        const cw = Math.max(1, Math.round(natW * ratio));
+        const ch = Math.max(1, Math.round(natH * ratio));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = cw;
+        canvas.height = ch;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, cw, ch);
+        const { data } = ctx.getImageData(0, 0, cw, ch);
+
+        // 四隅の透明度から透過PNGかどうか判定（背景付き画像での誤検出を防止）
+        const alphaAt = (x, y) => data[(y * cw + x) * 4 + 3];
+        const transparentCorners = [
+          alphaAt(0, 0), alphaAt(cw - 1, 0),
+          alphaAt(0, ch - 1), alphaAt(cw - 1, ch - 1)
+        ].filter(a => a < 200).length;
+        if (transparentCorners < 2) {
+          standingBoundsCache.set(url, null);
+          return null;
+        }
+
+        const rowWeights = new Float64Array(ch);
+        const colWeights = new Float64Array(cw);
+        let totalWeight = 0;
+
+        for (let y = 0; y < ch; y++) {
+          for (let x = 0; x < cw; x++) {
+            const a = data[(y * cw + x) * 4 + 3];
+            // ごく薄い霧・ノイズピクセルを除外
+            if (a > 48) {
+              rowWeights[y] += 1;
+              colWeights[x] += 1;
+              totalWeight += 1;
+            }
+          }
+        }
+
+        if (totalWeight < cw * ch * 0.008) {
+          standingBoundsCache.set(url, null);
+          return null;
+        }
+
+        // 頭頂・足元のノイズを除外しつつ実際の垂直範囲を取得
+        const maxRowW = Math.max(...rowWeights);
+        const rowThresh = Math.max(2, maxRowW * 0.04);
+        let minY = 0;
+        let maxY = ch - 1;
+        for (let y = 0; y < ch; y++) {
+          if (rowWeights[y] >= rowThresh) { minY = y; break; }
+        }
+        for (let y = ch - 1; y >= minY; y--) {
+          if (rowWeights[y] >= rowThresh) { maxY = y; break; }
+        }
+
+        // 左右の累積密度（極端な武器端や羽で縮みすぎないよう 6%〜94% を本体幅とみなす）
+        let acc = 0;
+        let p06X = 0;
+        let p94X = cw - 1;
+        let foundStart = false;
+        for (let x = 0; x < cw; x++) {
+          acc += colWeights[x];
+          if (!foundStart && acc >= totalWeight * 0.06) { p06X = x; foundStart = true; }
+          if (acc >= totalWeight * 0.94) { p94X = x; break; }
+        }
+
+        // 顔・胴体の中心を正確に捉えるため上半身（上部45%）の中央値と全体の重心を合成
+        const upperEndY = Math.min(ch - 1, Math.round(minY + (maxY - minY) * 0.45));
+        const upperCol = new Float64Array(cw);
+        let upperTotal = 0;
+        for (let y = minY; y <= upperEndY; y++) {
+          for (let x = 0; x < cw; x++) {
+            const a = data[(y * cw + x) * 4 + 3];
+            if (a > 48) {
+              upperCol[x] += 1;
+              upperTotal += 1;
+            }
+          }
+        }
+
+        const medianOf = (arr, sum) => {
+          let s = 0;
+          const half = sum * 0.5;
+          for (let i = 0; i < arr.length; i++) {
+            s += arr[i];
+            if (s >= half) return i;
+          }
+          return Math.floor(arr.length / 2);
+        };
+
+        const bodyMedianX = medianOf(colWeights, totalWeight);
+        const upperMedianX = upperTotal > 0 ? medianOf(upperCol, upperTotal) : bodyMedianX;
+        const focusPxX = upperMedianX * 0.6 + bodyMedianX * 0.4;
+
+        const bounds = {
+          minY: minY / ch,
+          maxY: (maxY + 1) / ch,
+          p06X: p06X / cw,
+          p94X: (p94X + 1) / cw,
+          focusX: focusPxX / cw,
+          detected: true
+        };
+        standingBoundsCache.set(url, bounds);
+        return bounds;
+      } catch (err) {
+        // CORS制限による Tainted Canvas 例外時はフォールバックへ移行
+        standingBoundsCache.set(url, null);
+        return null;
+      }
+    }
+
+    function computeAndApplyStandingLayout(img) {
+      if (!img || !img.complete || !img.naturalWidth || !img.naturalHeight) return;
+      const container = img.parentElement;
+      if (!container) return;
+
+      const contW = container.clientWidth;
+      const contH = container.clientHeight;
+      if (contW < 10 || contH < 10) return;
+
+      const natW = img.naturalWidth;
+      const natH = img.naturalHeight;
+      const aspect = natW / natH;
+      const mode = img.dataset.standingMode || 'hero';
+      const charName = img.dataset.standingChar || '';
+      const override = STANDING_MANUAL_OVERRIDES[charName] || null;
+      const bounds = extractStandingBounds(img);
+
+      // モードごとの余白とサイズ制約（頭がラベルに被らず、左右も過度に切れない範囲）
+      const cfg = mode === 'thumb'
+        ? { topPad: contH * 0.06, bottomPad: 0, heightFill: 1.38, widthFill: 0.72, alignFoot: false }
+        : mode === 'member'
+          ? { topPad: Math.max(26, contH * 0.12), bottomPad: 0, heightFill: 0.98, widthFill: 1.02, alignFoot: true }
+          : { topPad: Math.max(38, contH * 0.145), bottomPad: 0, heightFill: 0.98, widthFill: 1.00, alignFoot: true };
+
+      const usableH = Math.max(40, contH - cfg.topPad - cfg.bottomPad);
+
+      let imgH;
+      let focusX;
+      let minY;
+      let maxY;
+
+      if (bounds && bounds.detected) {
+        const charHFrac = Math.max(0.18, bounds.maxY - bounds.minY);
+        const charWFrac = Math.max(0.12, bounds.p94X - bounds.p06X);
+        const scaleByH = (usableH * cfg.heightFill) / (natH * charHFrac);
+        const scaleByW = (contW * cfg.widthFill) / (natW * charWFrac);
+        // サムネ（16:9）は顔〜上半身を大きく見せ、立ち絵枠は全身バランスを保って左右の見切れを防止
+        const rawScale = mode === 'thumb'
+          ? Math.min(scaleByH, (contW * cfg.widthFill) / (natW * charWFrac * 0.75))
+          : Math.min(scaleByH, scaleByW);
+
+        imgH = natH * rawScale * (override?.scaleBoost || 1);
+        focusX = override?.focusX ?? bounds.focusX;
+        minY = bounds.minY;
+        maxY = bounds.maxY;
+      } else {
+        // CORS未許可時のフォールバック：横長公式立ち絵はキャラが左寄り（約24%付近）にいる想定で補正
+        if (aspect >= 1.25) {
+          focusX = override?.focusX ?? 0.24;
+          imgH = Math.min(contH * (mode === 'thumb' ? 1.55 : 1.06), contW * 2.2) * (override?.scaleBoost || 1);
+          minY = 0.06;
+          maxY = 0.96;
+        } else if (aspect >= 1.05) {
+          focusX = override?.focusX ?? 0.32;
+          imgH = contH * (mode === 'thumb' ? 1.45 : 1.02) * (override?.scaleBoost || 1);
+          minY = 0.05;
+          maxY = 0.96;
+        } else {
+          focusX = override?.focusX ?? 0.50;
+          imgH = contH * (mode === 'thumb' ? 1.35 : 0.94) * (override?.scaleBoost || 1);
+          minY = 0.03;
+          maxY = 0.97;
+        }
+      }
+
+      const imgW = imgH * aspect;
+      const leftPx = contW * 0.5 - imgW * focusX;
+      const topByHead = cfg.topPad - imgH * minY;
+      const topByFoot = contH - cfg.bottomPad - imgH * maxY;
+
+      // 高さ方向に収まるときは足元を下端に自然に着地させ、足りないときは頭が切れない位置を優先
+      const topPx = (cfg.alignFoot && topByFoot >= topByHead) ? topByFoot : topByHead;
+
+      img.style.width = `${imgW.toFixed(1)}px`;
+      img.style.height = `${imgH.toFixed(1)}px`;
+      img.style.left = `${leftPx.toFixed(1)}px`;
+      img.style.top = `${topPx.toFixed(1)}px`;
+      img.style.maxWidth = 'none';
+      img.style.transform = 'none';
+      img.classList.add('is-ready');
+    }
+
+    function handleStandingImgLoad(img) {
+      computeAndApplyStandingLayout(img);
+    }
+
+    function handleStandingImgError(img) {
+      if (!img) return;
+      // 1回目は crossOrigin を外して再取得（CORS非対応CDNでも確実に画像を表示）
+      if (img.hasAttribute('crossorigin') && !img.dataset.corsRetried) {
+        const originalSrc = img.dataset.standingSrc || img.getAttribute('src');
+        const retry = img.cloneNode(true);
+        retry.removeAttribute('crossorigin');
+        retry.dataset.corsRetried = '1';
+        retry.src = originalSrc;
+        img.replaceWith(retry);
+        return;
+      }
+      // 2回目も失敗した場合のみプレースホルダー画像を表示
+      if (!img.dataset.placeholderApplied) {
+        img.dataset.placeholderApplied = '1';
+        const label = img.dataset.standingChar || 'reLove';
+        img.removeAttribute('crossorigin');
+        img.src = `https://placehold.co/320x480/17202c/e5e7eb?text=${encodeURIComponent(label)}`;
+        img.classList.add('is-ready');
+        return;
+      }
+      img.classList.add('is-ready');
+    }
+
+    function layoutAllStandingImages() {
+      document.querySelectorAll('img.standing-img').forEach(img => {
+        if (img.complete && img.naturalWidth > 0) {
+          computeAndApplyStandingLayout(img);
+        }
+      });
+    }
+
+    /* =========================================================================
+     * 7. RENDER FUNCTIONS
+     * ========================================================================= */
+    function renderAll() {
+      renderTopPage();
+      renderAboutPage();
+      renderMembersPage();
+      updateDataSourceIndicator();
+      requestAnimationFrame(() => layoutAllStandingImages());
+    }
+
+    // ---------- 1. TOP PAGE ----------
+    // Split-column standing-art banner matching attached image layout
+    function renderHeroBanner() {
+      const grid = document.getElementById('heroBannerGrid');
+      const panels = [];
+
+      DATA.members.forEach(m => {
+        panels.push({
+          id: m.id,
+          name: m.name,
+          char: m.hunterChar,
+          faction: 'hunter'
+        });
+      });
+      grid.className = 'relative w-full max-w-[1440px] mx-auto grid grid-cols-2 auto-rows-[260px] sm:auto-rows-auto sm:grid-cols-4 sm:min-h-[500px] lg:min-h-[580px]';
+
+      grid.innerHTML = panels.map((p, idx) => {
+        const ch = resolveCharacter(p.char, p.faction);
+        const topBorder = idx >= 2 ? 'border-t sm:border-t-0 border-white/15' : '';
+        const leftBorder = idx % 2 === 1
+          ? 'border-l border-white/20'
+          : idx > 0
+            ? 'sm:border-l sm:border-white/20'
+            : '';
+        return `
+          <div class="relative overflow-hidden ${topBorder} ${leftBorder} h-full pointer-events-none select-none">
+            <!-- Member Name Centered at Top -->
+            <div class="absolute top-3 sm:top-6 inset-x-0 z-20 text-center px-2">
+              <span class="font-bold text-xs sm:text-base lg:text-lg text-white tracking-wide banner-text-shadow block truncate">
+                ${escapeHtml(p.name)}
+              </span>
+            </div>
+
+            <!-- Standing Art (Auto-Centered & Fitted to Prevent Left Clipping) -->
+            <img
+              src="${escapeHtml(ch.standingUrl)}"
+              crossorigin="anonymous"
+              data-standing-src="${escapeHtml(ch.standingUrl)}"
+              data-standing-mode="hero"
+              data-standing-char="${escapeHtml(p.char)}"
+              alt="${escapeHtml(p.name)} - ${escapeHtml(ch.name)}"
+              onload="handleStandingImgLoad(this)"
+              onerror="handleStandingImgError(this)"
+              class="standing-img absolute stand-clean pointer-events-none select-none"
+            />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTopPage() {
+      renderHeroBanner();
+
+      document.getElementById('topQuickStats').innerHTML = `
+        <div>
+          <p class="text-[11px] text-gray-500">設立</p>
+          <p class="text-base sm:text-lg font-bold text-gray-900">${escapeHtml(DATA.team.established)}</p>
+        </div>
+        <div>
+          <p class="text-[11px] text-gray-500">メンバー数</p>
+          <p class="text-base sm:text-lg font-bold text-gray-900">${DATA.members.length} 名</p>
+        </div>
+      `;
+    }
+
+    // ---------- 2. ABOUT PAGE ----------
+    function renderAboutPage() {
+      document.getElementById('aboutConceptText').textContent = DATA.team.concept;
+      document.getElementById('aboutSpecList').innerHTML = `
+        <div class="py-3 grid grid-cols-3 gap-4"><dt class="text-gray-500">戦隊名</dt><dd class="col-span-2 font-semibold text-gray-900">${escapeHtml(DATA.team.name)}（${escapeHtml(DATA.team.subName)}）</dd></div>
+        <div class="py-3 grid grid-cols-3 gap-4"><dt class="text-gray-500">設立日</dt><dd class="col-span-2 text-gray-900">${escapeHtml(DATA.team.established)}</dd></div>
+        <div class="py-3 grid grid-cols-3 gap-4"><dt class="text-gray-500">ゲーム</dt><dd class="col-span-2 text-gray-900">Identity V（第五人格）</dd></div>
+        <div class="py-3 grid grid-cols-3 gap-4"><dt class="text-gray-500">サーバー</dt><dd class="col-span-2 text-gray-900">${escapeHtml(DATA.team.server)}</dd></div>
+        <div class="py-3 grid grid-cols-3 gap-4"><dt class="text-gray-500">人数</dt><dd class="col-span-2 text-gray-900">${DATA.members.length}名</dd></div>
+      `;
+    }
+
+    // ---------- 3. MEMBERS PAGE (Clean Simple Wix-Style Cards + Table) ----------
+    function renderMembersPage() {
+      const filtered = DATA.members;
+
+      // Clean Full-Width Roster Cards
+      document.getElementById('membersGrid').innerHTML = filtered.map(m => {
+        const hChar = resolveCharacter(m.hunterChar, 'hunter');
+        const sChar = resolveCharacter(m.survivorChar, 'survivor');
+
+        const badgeRows = (m.badges || []).map(b => {
+          const bc = resolveCharacter(b.char);
+          const faction = getFactionByCharName(b.char);
+          const tierKey = String(b.tier || 'C').toUpperCase();
+          const badgeImg = BADGE_IMAGES[faction] ? BADGE_IMAGES[faction][tierKey] : BADGE_IMAGES.hunter.C;
+          
+          return `
+            <div class="flex items-center gap-1.5 p-1.5 rounded-md bg-gray-50 border border-gray-200">
+              <img src="${escapeHtml(badgeImg)}" alt="${tierKey}" class="w-6 h-auto object-contain" />
+              <img src="${escapeHtml(bc.iconUrl)}" alt="${escapeHtml(bc.name)}" onerror="this.onerror=null;this.src='https://placehold.co/32x32/e5e7eb/374151?text=B';" class="w-6 h-6 rounded-sm object-cover bg-white border border-gray-200" />
+              <span class="text-xs font-bold text-gray-800 pr-1">${escapeHtml(b.char)}</span>
+            </div>
+          `;
+        }).join('');
+
+        // URLが設定されているSNSのみリンクとして描画（準備中・空欄は非表示）
+        const buildSnsLink = (raw, label, iconClass, hoverClass) => {
+          const val = String(raw || '').trim();
+          if (!val || /準備中/.test(val)) return '';
+          if (/^https?:\/\//i.test(val)) {
+            return `
+              <a href="${escapeHtml(val)}" target="_blank" rel="noopener noreferrer" class="${hoverClass} transition inline-flex items-center gap-1.5 text-sm font-medium">
+                <i class="${iconClass} text-lg"></i> ${label}
+              </a>
+            `;
+          }
+          return `
+            <button onclick="copyTextWithToast('${escapeHtml(m.name)} の ${escapeHtml(val)}', 'SNS情報をコピーしました')" title="${escapeHtml(val)}" class="${hoverClass} transition inline-flex items-center gap-1.5 text-sm font-medium">
+              <i class="${iconClass} text-lg"></i> ${label}
+            </button>
+          `;
+        };
+        const snsLinksHtml = [
+          buildSnsLink(m.youtube, 'YouTube', 'fa-brands fa-youtube', 'hover:text-red-600'),
+          buildSnsLink(m.x, 'X', 'fa-brands fa-x-twitter', 'hover:text-gray-900')
+        ].filter(Boolean).join('');
+
+        return `
+          <article class="border border-gray-200 rounded-xl bg-white overflow-hidden flex flex-col md:flex-row shadow-sm">
+            <!-- Dual Display Standing Art Side -->
+            <div class="relative w-full md:w-[45%] h-72 md:h-auto md:min-h-[340px] split-banner-bg overflow-hidden flex border-b md:border-b-0 md:border-r border-gray-200">
+              <div class="w-1/2 h-full relative overflow-hidden border-r border-white/10">
+                <span class="absolute top-2.5 left-2.5 text-[10px] font-bold text-white/60 tracking-wider z-10 pointer-events-none">HUNTER</span>
+                <img
+                  src="${escapeHtml(hChar.standingUrl)}"
+                  crossorigin="anonymous"
+                  data-standing-src="${escapeHtml(hChar.standingUrl)}"
+                  data-standing-mode="member"
+                  data-standing-char="${escapeHtml(m.hunterChar)}"
+                  alt="${escapeHtml(hChar.name)}"
+                  onload="handleStandingImgLoad(this)"
+                  onerror="handleStandingImgError(this)"
+                  class="standing-img absolute stand-clean pointer-events-none select-none"
+                />
+              </div>
+              <div class="w-1/2 h-full relative overflow-hidden">
+                <span class="absolute top-2.5 left-2.5 text-[10px] font-bold text-white/60 tracking-wider z-10 pointer-events-none">SURVIVOR</span>
+                <img
+                  src="${escapeHtml(sChar.standingUrl)}"
+                  crossorigin="anonymous"
+                  data-standing-src="${escapeHtml(sChar.standingUrl)}"
+                  data-standing-mode="member"
+                  data-standing-char="${escapeHtml(m.survivorChar)}"
+                  alt="${escapeHtml(sChar.name)}"
+                  onload="handleStandingImgLoad(this)"
+                  onerror="handleStandingImgError(this)"
+                  class="standing-img absolute stand-clean pointer-events-none select-none"
+                />
+              </div>
+            </div>
+
+            <!-- Profile Info Side -->
+            <div class="p-6 md:p-8 flex-1 flex flex-col gap-5">
+              <div class="border-b border-gray-100 pb-3">
+                <div class="flex items-center gap-3 mb-1">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gray-900 text-white">${escapeHtml(m.role)}</span>
+                  <span class="text-xs text-gray-500">${escapeHtml(m.faction)}</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-gray-900">${escapeHtml(m.name)}</h3>
+              </div>
+
+              <!-- Comment -->
+              <p class="text-sm text-gray-700 leading-relaxed">${escapeHtml(m.comment)}</p>
+
+              <div class="grid xl:grid-cols-2 gap-6 pt-2">
+                <!-- Main Characters -->
+                <div class="space-y-2 text-sm">
+                  <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">得意キャラ</p>
+                  <div class="flex flex-col gap-2">
+                    <div class="flex items-center gap-3">
+                      <img src="${escapeHtml(hChar.iconUrl)}" alt="${escapeHtml(hChar.name)}" class="w-8 h-8 rounded-md object-cover border border-gray-200" />
+                      <span class="text-gray-900 font-semibold">${escapeHtml(m.hunterChar)}</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <img src="${escapeHtml(sChar.iconUrl)}" alt="${escapeHtml(sChar.name)}" class="w-8 h-8 rounded-md object-cover border border-gray-200" />
+                      <span class="text-gray-900 font-semibold">${escapeHtml(m.survivorChar)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Earned Badges -->
+                <div class="space-y-2">
+                  <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">獲得バッジ</p>
+                  <div class="flex flex-wrap gap-2">${badgeRows || '<span class="text-sm text-gray-500">なし</span>'}</div>
+                </div>
+              </div>
+
+              <!-- Bottom Row: SNS -->
+              ${snsLinksHtml ? `<div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-4 text-gray-500">${snsLinksHtml}</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ---------- 4. RECORD PAGE ----------
+    function filterRecords(cat, year) {
+      if (cat !== null) recordCategoryFilter = cat;
+      if (year !== null) recordYearFilter = year;
+      document.querySelectorAll('.rec-cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === recordCategoryFilter;
+        btn.className = active
+          ? 'rec-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-gray-900 text-white transition'
+          : 'rec-cat-btn px-3 py-1.5 rounded-md text-xs font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition';
+      });
+      renderRecordPage();
+    }
+
+    function renderRecordPage() {
+      const rAll = DATA.records;
+      const tourCount = rAll.filter(r => r.category === '大会出場').length;
+      const scrims = rAll.filter(r => r.category === '対抗戦');
+      const wins = scrims.filter(r => r.isWin === true).length;
+      const evCount = rAll.filter(r => r.category === '戦隊内イベント').length;
+      const bCounts = computeBadgeCounts();
+
+      document.getElementById('recordKpis').innerHTML = `
+        <div class="p-4 rounded-lg border border-gray-200"><p class="text-xs text-gray-500">大会出場・予定</p><p class="text-2xl font-bold text-gray-900 mt-1">${tourCount}<span class="text-xs font-normal ml-1">件</span></p></div>
+        <div class="p-4 rounded-lg border border-gray-200"><p class="text-xs text-gray-500">対抗戦 勝利</p><p class="text-2xl font-bold text-gray-900 mt-1">${wins}<span class="text-xs font-normal ml-1">/ ${scrims.length}戦</span></p></div>
+        <div class="p-4 rounded-lg border border-gray-200"><p class="text-xs text-gray-500">戦隊内イベント</p><p class="text-2xl font-bold text-gray-900 mt-1">${evCount}<span class="text-xs font-normal ml-1">回</span></p></div>
+        <div class="p-4 rounded-lg border border-gray-200"><p class="text-xs text-gray-500">最高バッジ</p><p class="text-2xl font-bold text-gray-900 mt-1">${bCounts.S > 0 ? 'Sバッジ' : bCounts.A > 0 ? 'Aバッジ' : '—'}</p></div>
+      `;
+
+      const years = Array.from(new Set(rAll.map(r => String(r.year)))).sort().reverse();
+      document.getElementById('recordYearFilters').innerHTML = [
+        `<button onclick="filterRecords(null, 'all')" class="px-2.5 py-1 rounded text-xs font-medium ${recordYearFilter === 'all' ? 'bg-gray-900 text-white' : 'border border-gray-300 bg-white text-gray-700'}">全年度</button>`,
+        ...years.map(y => `<button onclick="filterRecords(null, '${escapeHtml(y)}')" class="px-2.5 py-1 rounded text-xs font-medium ${recordYearFilter === y ? 'bg-gray-900 text-white' : 'border border-gray-300 bg-white text-gray-700'}">${escapeHtml(y)}年</button>`)
+      ].join('');
+
+      const list = rAll
+        .filter(r => recordCategoryFilter === 'all' || r.category === recordCategoryFilter)
+        .filter(r => recordYearFilter === 'all' || String(r.year) === recordYearFilter)
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      document.getElementById('recordsList').innerHTML = list.length === 0
+        ? `<p class="py-10 text-center text-sm text-gray-500">該当する記録はありません。</p>`
+        : list.map(r => `
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <span class="font-mono text-gray-500">${escapeHtml(r.date)}</span>
+                <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-700 font-medium">${escapeHtml(r.category)}</span>
+                <span class="text-gray-400">${escapeHtml(r.format)}</span>
+                ${r.isSample ? '<span class="px-1.5 py-0.5 rounded border border-gray-300 text-gray-500">例</span>' : ''}
+              </div>
+              <p class="text-sm sm:text-base font-bold text-gray-900">${escapeHtml(r.title)}</p>
+              <p class="text-xs text-gray-600">${escapeHtml(r.detail)}</p>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <p class="text-xs text-gray-500">${escapeHtml(r.opponent)}</p>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded text-xs font-bold ${r.isWin === true ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-800'}">${escapeHtml(r.result)}</span>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    // ---------- 5. NEWS PAGE ----------
+    function setNewsCategory(cat) {
+      newsCategoryFilter = cat;
+      document.querySelectorAll('.news-cat-btn').forEach(btn => {
+        const active = btn.dataset.newscat === cat;
+        btn.className = active
+          ? 'news-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-gray-900 text-white transition'
+          : 'news-cat-btn px-3 py-1.5 rounded-md text-xs font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition';
+      });
+      renderNewsPage();
+    }
+
+    function resetNewsFilters() {
+      document.getElementById('newsSearchInput').value = '';
+      setNewsCategory('all');
+    }
+
+    function renderNewsPage() {
+      const q = (document.getElementById('newsSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = [...DATA.news]
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .filter(n => newsCategoryFilter === 'all' || n.category === newsCategoryFilter)
+        .filter(n => !q || `${n.title} ${n.excerpt} ${n.body}`.toLowerCase().includes(q));
+
+      document.getElementById('newsListContainer').innerHTML = filtered.length === 0
+        ? `<p class="py-10 text-center text-sm text-gray-500">一致するお知らせはありません。</p>`
+        : filtered.map(n => `
+          <button onclick="openNewsModal('${escapeHtml(n.id)}')" class="w-full text-left py-4 hover:bg-gray-50 px-2 -mx-2 rounded transition block">
+            <div class="flex flex-wrap items-center gap-2 text-xs mb-1">
+              <span class="font-mono text-gray-500">${escapeHtml(n.date)}</span>
+              <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-700 text-[10px] font-medium">${escapeHtml(n.category)}</span>
+              ${n.isSample ? '<span class="text-[10px] text-gray-400">記入例</span>' : ''}
+            </div>
+            <p class="text-sm sm:text-base font-bold text-gray-900">${escapeHtml(n.title)}</p>
+            <p class="text-xs text-gray-600 mt-1">${escapeHtml(n.excerpt)}</p>
+          </button>
+        `).join('');
+    }
+
+    function openNewsModal(id) {
+      const n = DATA.news.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('newsModalContent').innerHTML = `
+        <div class="space-y-4 pr-6">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="font-mono text-gray-500">${escapeHtml(n.date)}</span>
+            <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-700 font-medium">${escapeHtml(n.category)}</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 leading-snug">${escapeHtml(n.title)}</h3>
+          <p class="text-sm text-gray-700 leading-loose whitespace-pre-line border-t border-gray-200 pt-4">${escapeHtml(n.body)}</p>
+        </div>
+      `;
+      openModal('newsModal');
+    }
+
+    // ---------- 6. CONTENTS PAGE ----------
+    function setContentsCategory(cat) {
+      contentsCategoryFilter = cat;
+      document.querySelectorAll('.content-cat-btn').forEach(btn => {
+        const active = btn.dataset.ccat === cat;
+        btn.className = active
+          ? 'content-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-gray-900 text-white transition'
+          : 'content-cat-btn px-3 py-1.5 rounded-md text-xs font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition';
+      });
+      renderContentsPage();
+    }
+
+    function renderContentsPage() {
+      const list = DATA.contents.filter(c => contentsCategoryFilter === 'all' || c.category === contentsCategoryFilter);
+      document.getElementById('contentsGrid').innerHTML = list.map(c => {
+        const ch = resolveCharacter(c.mainChar || 'フラバルー');
+        return `
+          <button onclick="openContentModal('${escapeHtml(c.id)}')" class="text-left border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-gray-400 transition flex flex-col group">
+            <div class="relative aspect-video split-banner-bg overflow-hidden block">
+              <img
+                src="${escapeHtml(ch.standingUrl)}"
+                crossorigin="anonymous"
+                data-standing-src="${escapeHtml(ch.standingUrl)}"
+                data-standing-mode="thumb"
+                data-standing-char="${escapeHtml(c.mainChar || 'フラバルー')}"
+                alt="${escapeHtml(ch.name)}"
+                onload="handleStandingImgLoad(this)"
+                onerror="handleStandingImgError(this)"
+                class="standing-img absolute opacity-90 pointer-events-none select-none"
+              />
+              <div class="absolute inset-0 bg-black/25 flex items-center justify-center">
+                <span class="w-10 h-10 rounded-full bg-white/90 text-gray-900 flex items-center justify-center shadow"><i class="fa-solid fa-play text-xs ml-0.5"></i></span>
+              </div>
+              <span class="absolute bottom-2 right-2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/75 text-white z-10">${escapeHtml(c.duration)}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-[11px] text-gray-500">
+                <span>${escapeHtml(c.category)}</span>
+                <span class="font-mono">${escapeHtml(c.date)}</span>
+              </div>
+              <p class="text-sm font-bold text-gray-900 line-clamp-2">${escapeHtml(c.title)}</p>
+              <p class="text-xs text-gray-500 mt-auto pt-1">${escapeHtml(c.member)}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openContentModal(id) {
+      const c = DATA.contents.find(x => x.id === id);
+      if (!c) return;
+      const body = c.youtubeId
+        ? `<iframe class="w-full aspect-video rounded-md border border-gray-200" src="https://www.youtube.com/embed/${encodeURIComponent(c.youtubeId)}" frameborder="0" allowfullscreen></iframe>`
+        : `<div class="aspect-video rounded-md bg-gray-100 border border-gray-200 flex flex-col items-center justify-center p-6 text-center">
+            <i class="fa-brands fa-youtube text-4xl text-gray-400 mb-2"></i>
+            <p class="text-sm font-bold text-gray-700">動画URL準備中</p>
+            <p class="text-xs text-gray-500 mt-1">公開後にこちらで再生できるようになります。</p>
+          </div>`;
+      document.getElementById('contentModalContent').innerHTML = `
+        <div class="space-y-3 pr-6">
+          <div class="text-xs text-gray-500 flex gap-2"><span>${escapeHtml(c.category)}</span><span>/</span><span class="font-mono">${escapeHtml(c.date)}</span><span>/</span><span>${escapeHtml(c.member)}</span></div>
+          <h3 class="text-lg font-bold text-gray-900">${escapeHtml(c.title)}</h3>
+          ${body}
+          <p class="text-xs text-gray-600">${escapeHtml(c.desc)}</p>
+        </div>
+      `;
+      openModal('contentModal');
+    }
+
+    function openYoutubeChannelModal() {
+      document.getElementById('contentModalContent').innerHTML = `
+        <div class="py-4 text-center space-y-3">
+          <i class="fa-brands fa-youtube text-4xl text-red-600"></i>
+          <h3 class="text-lg font-bold text-gray-900">${escapeHtml(DATA.team.sns.youtube.label)}</h3>
+          <p class="text-xs text-gray-600">現在開設準備中です。開設後にURLを反映します。</p>
+          <button onclick="copyTextWithToast('@reLove_idv', 'チャンネルID（仮）をコピーしました')" class="px-4 py-2 rounded-md bg-gray-900 text-white text-xs font-semibold">ID（仮）をコピー</button>
+        </div>
+      `;
+      openModal('contentModal');
+    }
+
+    // ---------- 7. RECRUIT PAGE ----------
+    function renderRecruitPage() {
+      const badgeClass = DATA.recruit.isOpen ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-700';
+      document.getElementById('recruitStatusCard').innerHTML = `
+        <div>
+          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded ${badgeClass} mb-2">${escapeHtml(DATA.recruit.statusText)}</span>
+          <p class="text-xl font-bold text-gray-900">現在在籍：${DATA.members.length}名</p>
+        </div>
+        <p class="text-xs text-gray-500">${DATA.recruit.isOpen ? 'ご応募をお待ちしております。' : '募集を再開する際は、お知らせ等でご案内いたします。'}</p>
+      `;
+      document.getElementById('recruitRolesList').innerHTML = DATA.recruit.roles.map(r => `
+        <div class="py-3 flex items-start justify-between gap-3">
+          <div><p class="text-sm font-bold text-gray-900">${escapeHtml(r.title)}</p><p class="text-xs text-gray-600 mt-0.5">${escapeHtml(r.desc)}</p></div>
+          <span class="text-[10px] px-2 py-0.5 rounded border border-gray-300 text-gray-700 font-semibold shrink-0">${escapeHtml(r.priority)}</span>
+        </div>
+      `).join('');
+      document.getElementById('recruitRequirementsList').innerHTML = DATA.recruit.requirements.map(x => `<li>${escapeHtml(x)}</li>`).join('');
+    }
+
+    function handleRecruitSubmit(e) {
+      e.preventDefault();
+      const text = [
+        '【reLove 入隊応募】',
+        `名前：${document.getElementById('recName').value.trim()}`,
+        `希望枠：${document.getElementById('recFaction').value}`,
+        `段位・バッジ：${document.getElementById('recTier').value.trim() || '未記入'}`,
+        `得意キャラ：${document.getElementById('recChars').value.trim() || '未記入'}`,
+        `活動時間：${document.getElementById('recTime').value.trim() || '応相談'}`,
+        `連絡先：${document.getElementById('recContact').value.trim()}`,
+        `一言：${document.getElementById('recMessage').value.trim() || 'よろしくお願いします！'}`
+      ].join('\n');
+      showGeneratedMessage('入隊応募文を作成しました', text);
+    }
+
+    // ---------- 8. CONTACT PAGE ----------
+    function renderContactPage() {
+      const s = DATA.team.sns;
+      document.getElementById('contactSnsCards').innerHTML = [
+        { icon: 'fa-brands fa-x-twitter', name: '公式 X', label: s.x.label, note: s.x.note },
+        { icon: 'fa-brands fa-youtube', name: '公式 YouTube', label: s.youtube.label, note: s.youtube.note },
+        { icon: 'fa-brands fa-discord', name: 'Discord', label: s.discord.label, note: s.discord.note }
+      ].map(item => `
+        <div class="p-4 rounded-lg border border-gray-200 bg-white flex flex-col justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-gray-500 flex items-center gap-1.5"><i class="${item.icon}"></i>${item.name}</p>
+            <p class="text-sm font-bold text-gray-900 mt-1">${escapeHtml(item.label)}</p>
+            <p class="text-xs text-gray-500 mt-0.5">${escapeHtml(item.note)}</p>
+          </div>
+          <button onclick="copyTextWithToast('${escapeHtml(item.label)}', '連絡先（仮）をコピーしました')" class="w-full py-1.5 rounded-md border border-gray-300 bg-gray-50 hover:bg-gray-100 text-xs font-medium text-gray-800 transition">コピー</button>
+        </div>
+      `).join('');
+    }
+
+    function setContactMode(mode) {
+      const isScrim = mode === 'scrim';
+      document.getElementById('contactTabOther').className = `px-4 py-2 transition ${!isScrim ? 'font-semibold bg-gray-900 text-white' : 'font-medium bg-white text-gray-600 hover:bg-gray-50'}`;
+      document.getElementById('contactTabScrim').className = `px-4 py-2 border-l border-gray-300 transition ${isScrim ? 'font-semibold bg-gray-900 text-white' : 'font-medium bg-white text-gray-600 hover:bg-gray-50'}`;
+      document.getElementById('scrimForm').classList.toggle('hidden', !isScrim);
+      document.getElementById('otherForm').classList.toggle('hidden', isScrim);
+    }
+
+    function handleScrimSubmit(e) {
+      e.preventDefault();
+      const text = [
+        '【reLove 対抗戦・交流戦の申込】',
+        `戦隊名：${document.getElementById('scrimTeam').value.trim()}`,
+        `代表者・連絡先：${document.getElementById('scrimRep').value.trim()}`,
+        `形式：${document.getElementById('scrimFormat').value}`,
+        `希望日時：${document.getElementById('scrimDate').value.trim()}`,
+        `段位目安：${document.getElementById('scrimRank').value.trim() || '相談'}`,
+        `配信・録画：${document.getElementById('scrimStream').value}`,
+        `備考：${document.getElementById('scrimNotes').value.trim() || 'よろしくお願いします！'}`
+      ].join('\n');
+      showGeneratedMessage('対抗戦申込文を作成しました', text);
+    }
+
+    function handleOtherSubmit(e) {
+      e.preventDefault();
+      const text = [
+        '【reLove お問い合わせ】',
+        `名前：${document.getElementById('otherName').value.trim()}`,
+        `返信先：${document.getElementById('otherReply').value.trim()}`,
+        `用件：${document.getElementById('otherTopic').value}`,
+        `内容：\n${document.getElementById('otherMessage').value.trim()}`
+      ].join('\n');
+      showGeneratedMessage('お問い合わせ文を作成しました', text);
+    }
+
+    function showGeneratedMessage(title, text) {
+      document.getElementById('messageModalTitle').textContent = title;
+      document.getElementById('messageOutputTextarea').value = text;
+      openModal('messageOutputModal');
+    }
+
+    function copyGeneratedMessage() {
+      copyTextWithToast(document.getElementById('messageOutputTextarea').value, 'コピーしました！');
+    }
+
+    /* =========================================================================
+     * 8. SPREADSHEET CONNECTOR (GAS JSON + CSV + TSV EXPORT)
+     * ========================================================================= */
+    const GAS_STARTER_CODE = `function doGet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const names = ['Members', 'News', 'Records', 'Contents', 'Events'];
+  const result = {};
+  names.forEach(name => {
+    const sh = ss.getSheetByName(name);
+    if (!sh) return;
+    const vals = sh.getDataRange().getValues();
+    if (vals.length < 2) { result[name.toLowerCase()] = []; return; }
+    const headers = vals[0].map(h => String(h).trim());
+    result[name.toLowerCase()] = vals.slice(1)
+      .filter(r => r.some(c => c !== ''))
+      .map(r => {
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = r[i]);
+        return obj;
+      });
+  });
+  return ContentService.createTextOutput(JSON.stringify(result))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    function openSheetModal() {
+      document.getElementById('gasCodePreview').value = GAS_STARTER_CODE;
+      document.getElementById('gasEndpointInput').value = SPREADSHEET_CONFIG.gasWebAppUrl;
+      openModal('sheetModal');
+    }
+
+    function switchSheetTab(tab) {
+      ['connect', 'export', 'gas'].forEach((t, i) => {
+        const el = document.getElementById(`sheetTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        const btn = document.getElementById(`sheetTabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        const active = t === tab;
+        el.classList.toggle('hidden', !active);
+        btn.className = `px-3.5 py-1.5 font-medium ${i > 0 ? 'border-l border-gray-300' : ''} ${active ? 'bg-gray-900 text-white font-semibold' : 'bg-white text-gray-600'}`;
+      });
+    }
+
+    function copyGasCode() {
+      copyTextWithToast(GAS_STARTER_CODE, 'GASコードをコピーしました');
+    }
+
+    function updateDataSourceIndicator() {
+      const dot = document.getElementById('dataSourceDot');
+      const status = document.getElementById('sheetSyncStatus');
+      const live = currentDataSource !== 'デフォルト内蔵データ';
+      if (dot) dot.className = `w-1.5 h-1.5 rounded-full ${live ? 'bg-emerald-500' : 'bg-gray-400'}`;
+      if (status) status.textContent = `現在のデータソース：${currentDataSource}`;
+    }
+
+    function parseBadgesField(val) {
+      if (Array.isArray(val)) return val;
+      return String(val || '').split('|').map(s => s.trim()).filter(Boolean).map(p => {
+        const [char, tier] = p.split(':').map(x => (x || '').trim());
+        return { char: char || '不明', tier: (tier || 'C').toUpperCase() };
+      });
+    }
+
+    function parseBool(v) {
+      if (typeof v === 'boolean') return v;
+      return ['true', '1', 'yes', 'on', 'はい'].includes(String(v || '').trim().toLowerCase());
+    }
+
+    function applyExternalData(payload, sourceLabel) {
+      if (Array.isArray(payload.members) && payload.members.length) {
+        DATA.members = payload.members.map((r, i) => ({
+          id: r.id || `m_${i}`,
+          name: String(r.name || ''),
+          role: String(r.role || 'メンバー'),
+          isLeader: /リーダー/.test(String(r.role || '')) || parseBool(r.isLeader),
+          faction: String(r.faction || 'ハンター・サバイバー'),
+          hunterChar: String(r.hunterChar || ''),
+          survivorChar: String(r.survivorChar || ''),
+          badges: parseBadgesField(r.badges),
+          comment: String(r.comment || ''),
+          youtube: String(r.youtube || ''),
+          x: String(r.x || ''),
+          discord: String(r.discord || '')
+        }));
+      }
+      if (Array.isArray(payload.news) && payload.news.length) {
+        DATA.news = payload.news.map((r, i) => ({
+          id: r.id || `n_${i}`, date: String(r.date || '').slice(0, 10), category: String(r.category || 'お知らせ'),
+          title: String(r.title || ''), excerpt: String(r.excerpt || ''), body: String(r.body || r.excerpt || ''),
+          isNew: parseBool(r.isNew), isSample: parseBool(r.isSample)
+        }));
+      }
+      if (Array.isArray(payload.records) && payload.records.length) {
+        DATA.records = payload.records.map(r => {
+          const res = String(r.result || '');
+          return {
+            year: String(r.year || String(r.date || '').slice(0, 4) || '2027'),
+            date: String(r.date || '').slice(0, 10), category: String(r.category || '大会出場'),
+            title: String(r.title || ''), opponent: String(r.opponent || '—'),
+            format: String(r.format || 'BO3'), result: res,
+            isWin: /win|勝/i.test(res) ? true : /lose|敗/i.test(res) ? false : null,
+            detail: String(r.detail || ''), isSample: parseBool(r.isSample)
+          };
+        });
+      }
+      if (Array.isArray(payload.contents) && payload.contents.length) {
+        DATA.contents = payload.contents.map((r, i) => ({
+          id: r.id || `c_${i}`, date: String(r.date || '').slice(0, 10), category: String(r.category || '公式YouTube'),
+          title: String(r.title || ''), member: String(r.member || 'reLove'), duration: String(r.duration || '--:--'),
+          mainChar: String(r.mainChar || 'フラバルー'), youtubeId: String(r.youtubeId || ''),
+          desc: String(r.desc || ''), isSample: parseBool(r.isSample)
+        }));
+      }
+      if (Array.isArray(payload.events) && payload.events.length) {
+        DATA.events = payload.events.map(r => ({
+          date: String(r.date || '').slice(0, 10), type: String(r.type || 'イベント'),
+          title: String(r.title || ''), desc: String(r.desc || ''), status: String(r.status || '予定'),
+          isSample: parseBool(r.isSample)
+        }));
+      }
+      currentDataSource = sourceLabel;
+      renderAll();
+      showToast('スプレッドシートデータを反映しました');
+    }
+
+    async function loadFromGasUrl(explicitUrl = null) {
+      const url = (explicitUrl ?? document.getElementById('gasEndpointInput').value).trim();
+      if (!url) { showToast('URLを入力してください'); return; }
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        applyExternalData(await res.json(), `GAS連携 (${new Date().toLocaleTimeString('ja-JP')})`);
+      } catch (err) {
+        console.error(err);
+        showToast('取得に失敗しました。公開設定を確認してください。');
+      }
+    }
+
+    function parseCsv(csvText) {
+      const rows = []; let row = []; let cell = ''; let q = false;
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i], nx = csvText[i + 1];
+        if (q) {
+          if (ch === '"' && nx === '"') { cell += '"'; i++; }
+          else if (ch === '"') q = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') q = true;
+          else if (ch === ',') { row.push(cell); cell = ''; }
+          else if (ch === '\n' || (ch === '\r' && nx === '\n')) {
+            if (ch === '\r') i++;
+            row.push(cell); rows.push(row); row = []; cell = '';
+          } else cell += ch;
+        }
+      }
+      if (cell || row.length) { row.push(cell); rows.push(row); }
+      if (rows.length < 2) return [];
+      const h = rows[0].map(x => x.trim());
+      return rows.slice(1).filter(r => r.some(c => c.trim() !== '')).map(r => {
+        const o = {}; h.forEach((k, i) => o[k] = (r[i] ?? '').trim()); return o;
+      });
+    }
+
+    async function loadFromCsvUrls() {
+      const map = {
+        members: document.getElementById('csvMembersInput').value.trim(),
+        news: document.getElementById('csvNewsInput').value.trim(),
+        records: document.getElementById('csvRecordsInput').value.trim(),
+        contents: document.getElementById('csvContentsInput').value.trim(),
+        events: document.getElementById('csvEventsInput').value.trim()
+      };
+      const entries = Object.entries(map).filter(([, u]) => Boolean(u));
+      if (!entries.length) { showToast('CSV URLを入力してください'); return; }
+      try {
+        const payload = {};
+        for (const [k, u] of entries) {
+          const res = await fetch(u);
+          if (!res.ok) throw new Error(k);
+          payload[k] = parseCsv(await res.text());
+        }
+        applyExternalData(payload, `CSV連携 (${entries.length}シート)`);
+      } catch (err) {
+        console.error(err);
+        showToast('CSV取得に失敗しました');
+      }
+    }
+
+    function resetToDefaultData() {
+      DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      currentDataSource = 'デフォルト内蔵データ';
+      renderAll();
+      showToast('初期データに戻しました');
+    }
+
+    function exportSheetTsv(key) {
+      const esc = v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, '\\n');
+      let h = [], rows = [];
+      if (key === 'members') {
+        h = ['id', 'name', 'role', 'faction', 'hunterChar', 'survivorChar', 'badges', 'comment', 'youtube', 'x', 'discord'];
+        rows = DATA.members.map(m => [m.id, m.name, m.role, m.faction, m.hunterChar, m.survivorChar, (m.badges || []).map(b => `${b.char}:${b.tier}`).join('|'), m.comment, m.youtube, m.x, m.discord || '']);
+      } else if (key === 'news') {
+        h = ['id', 'date', 'category', 'title', 'excerpt', 'body', 'isNew', 'isSample'];
+        rows = DATA.news.map(n => [n.id, n.date, n.category, n.title, n.excerpt, n.body, n.isNew, n.isSample]);
+      } else if (key === 'records') {
+        h = ['year', 'date', 'category', 'title', 'opponent', 'format', 'result', 'detail', 'isSample'];
+        rows = DATA.records.map(r => [r.year, r.date, r.category, r.title, r.opponent, r.format, r.result, r.detail, r.isSample]);
+      } else if (key === 'contents') {
+        h = ['id', 'date', 'category', 'title', 'member', 'duration', 'mainChar', 'youtubeId', 'desc', 'isSample'];
+        rows = DATA.contents.map(c => [c.id, c.date, c.category, c.title, c.member, c.duration, c.mainChar, c.youtubeId, c.desc, c.isSample]);
+      } else if (key === 'events') {
+        h = ['date', 'type', 'title', 'desc', 'status', 'isSample'];
+        rows = DATA.events.map(e => [e.date, e.type, e.title, e.desc, e.status, e.isSample]);
+      }
+      copyTextWithToast([h.join('\t'), ...rows.map(r => r.map(esc).join('\t'))].join('\n'), `${key} TSVをコピーしました`);
+    }
+
+    /* =========================================================================
+     * 9. INIT
+     * ========================================================================= */
+    let __resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(__resizeTimer);
+      __resizeTimer = setTimeout(() => layoutAllStandingImages(), 80);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderAll();
+        const hash = (window.location.hash || '').replace('#', '');
+        navigateTo(hash || 'top');
+        if (SPREADSHEET_CONFIG.gasWebAppUrl) loadFromGasUrl(SPREADSHEET_CONFIG.gasWebAppUrl);
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

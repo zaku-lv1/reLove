@@ -184,7 +184,7 @@
 
   <!-- ==================== LOADING SCREEN (SIMPLE MINIMAL) ==================== -->
   <div id="loadingScreen" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center gap-4 px-6" aria-label="読み込み中" role="status">
-    <img src="logo.svg" alt="reLove Logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-gray-200 shadow-sm" onerror="this.onerror=null;this.src='https://placehold.co/96x96/111827/ffffff?text=rL';" />
+    <img src="logo.svg" alt="reLove Logo" class="w-16 h-16 sm:w-20 sm:h-20 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/96x96/111827/ffffff?text=rL';" />
     <div class="text-center leading-tight">
       <p class="font-banner font-extrabold text-2xl sm:text-3xl tracking-wider text-gray-900">reLove</p>
       <p class="text-[11px] tracking-[0.2em] text-gray-500 mt-1">reくん大好き戦隊</p>
@@ -204,7 +204,7 @@
 
           <!-- Simple Team Brand -->
           <button onclick="navigateTo('top')" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
-            <img src="logo.svg" alt="reLove Logo" class="w-8 h-8 rounded-md object-cover border border-gray-200" />
+            <img src="logo.svg" alt="reLove Logo" class="w-8 h-8 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/32x32/111827/ffffff?text=rL';" />
             <div class="leading-tight">
               <span class="block font-banner font-bold text-xl tracking-wide text-gray-900 leading-none">reLove</span>
               <span class="block text-[10px] text-gray-500 mt-0.5">reくん大好き戦隊</span>
@@ -265,12 +265,13 @@
           <div class="pointer-events-none absolute inset-0 banner-vignette"></div>
 
           <!-- Center Bottom Provisional Logo Lockup (Matches Reference Layout) -->
-          <div class="pointer-events-none absolute inset-x-0 bottom-3 sm:bottom-6 z-20 flex flex-col items-center justify-center banner-logo-shadow px-4">
-            <div class="flex items-center justify-center">
-              <img src="logo.svg" alt="reLove Logo" class="w-16 h-16 sm:w-24 sm:h-24 rounded-lg object-cover drop-shadow-md mb-2" />
+          <div class="pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-8 z-20 flex flex-col items-center justify-center px-4">
+            <div class="flex items-center justify-center mb-1">
+              <!-- filter brightness-0 invert: ロゴを純白に反転 -->
+              <img src="logo.svg" alt="reLove Logo" class="w-24 h-24 sm:w-36 sm:h-36 object-contain filter brightness-0 invert drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" onerror="this.onerror=null;this.src='https://placehold.co/128x128/111827/ffffff?text=rL';" />
             </div>
-            <h1 class="font-banner font-extrabold text-2xl sm:text-4xl tracking-wider text-white leading-none mt-1 banner-text-shadow">reLove</h1>
-            <p class="text-[11px] sm:text-xs text-gray-200 tracking-widest mt-1 banner-text-shadow">reくん大好き戦隊</p>
+            <h1 class="font-banner font-extrabold text-3xl sm:text-5xl tracking-widest text-white leading-none mt-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">reLove</h1>
+            <p class="text-xs sm:text-sm text-gray-200 tracking-[0.3em] mt-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">reくん大好き戦隊</p>
           </div>
 
           <!-- Corner Labels ("TEAM PROFILE" style matching reference image) -->
